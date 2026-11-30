@@ -1,0 +1,218 @@
+# Manual cryptographic dependency inventory for the experiment 01 baseline.
+# Compiled by hand on 2026-11-30 from the commands in README.md.
+#
+# category:  certificate-signature | public-key | handshake-signature |
+#            key-exchange | symmetric | token-signature | integrity | at-rest
+# evidence:  observed (seen on the wire or on disk) | declared (read from
+#            configuration) | inferred (reasoned from documentation or defaults)
+# rsa:       yes if the dependency would have to change were RSA disallowed
+# owner:     the role that could change it; "GAP" marks nobody clearly responsible
+dependencies:
+  # --- Workloads -----------------------------------------------------------
+  - id: W-01
+    component: frontend serving certificate
+    purpose: authenticates the frontend to external clients
+    category: [public-key, certificate-signature]
+    algorithm: RSA-2048 key, signed sha256WithRSAEncryption by W-03
+    evidence: observed
+    rsa: yes
+    owner: application team (frontend)
+    lifetime: 90 days, no automated renewal
+    replacement: >-
+      Issue a certificate with a new key type, update Secret frontend-tls,
+      restart the pod (the process reads the files once at startup).
+  - id: W-02
+    component: backend serving certificate
+    purpose: authenticates the backend to the frontend
+    category: [public-key, certificate-signature]
+    algorithm: RSA-2048 key, signed sha256WithRSAEncryption by W-03
+    evidence: observed
+    rsa: yes
+    owner: application team (backend)
+    lifetime: 90 days, no automated renewal
+    replacement: Same as W-01, using Secret backend-tls.
+  - id: W-03
+    component: lab root CA
+    purpose: trust anchor for both service certificates
+    category: [public-key, certificate-signature]
+    algorithm: RSA-4096 key, self-signed sha256WithRSAEncryption
+    evidence: observed
+    rsa: yes
+    owner: GAP - whoever ran `just pki`; the private key is an unencrypted file on that machine
+    lifetime: 10 years
+    replacement: >-
+      Create a new root, distribute it to every relying party (W-04) before
+      any leaf is reissued, then withdraw the old root. No procedure exists.
+  - id: W-04
+    component: trust anchor distribution
+    purpose: tells clients which root to trust
+    category: [integrity]
+    algorithm: copies of W-03 in ConfigMap lab-ca (frontend) and a file path (probe, curl, openssl on the host)
+    evidence: declared
+    rsa: yes
+    owner: GAP - each consumer holds its own copy; there is no list of consumers
+    replacement: Update every copy; the frontend must be restarted to pick up a change.
+  - id: W-05
+    component: TLS handshake signature, both hops
+    purpose: proves possession of the certificate key during the handshake
+    category: [handshake-signature]
+    algorithm: rsa_pss_rsae_sha256
+    evidence: observed on the external hop with openssl; inferred for the internal hop (Go does not expose it)
+    rsa: yes
+    owner: follows the certificate key type (W-01, W-02)
+    replacement: Changes automatically with the certificate key type.
+  - id: W-06
+    component: TLS key exchange, both hops
+    purpose: establishes the session secret
+    category: [key-exchange]
+    algorithm: >-
+      X25519MLKEM768 (hybrid post-quantum) negotiated by the Go probe, by
+      OpenSSL 3.5 and on the frontend-to-backend hop. The server also accepts
+      X25519 and P-256 when that is all a client offers.
+    evidence: observed
+    rsa: no
+    owner: GAP - nobody chose this; it is the Go standard library default
+    replacement: Go crypto/tls CurvePreferences, or a Go upgrade changing the default.
+  - id: W-07
+    component: TLS record protection, both hops
+    purpose: confidentiality and integrity of traffic
+    category: [symmetric]
+    algorithm: >-
+      TLS 1.3 TLS_AES_128_GCM_SHA256 observed. TLS 1.2 is also accepted with
+      ECDHE-RSA-AES128-GCM-SHA256; static RSA key exchange is refused.
+    evidence: observed
+    rsa: no
+    owner: GAP - Go standard library default, not configured
+    replacement: Go crypto/tls MinVersion and CipherSuites.
+    note: The TLS 1.2 suite authenticates with RSA only because of the certificate (W-01).
+  - id: W-08
+    component: TLS implementation in both services
+    purpose: provides every algorithm in W-05 to W-07
+    category: [integrity]
+    algorithm: Go 1.26.2 crypto/tls, statically linked, all defaults
+    evidence: declared
+    rsa: no
+    owner: application teams, via the pinned build image in apps/Containerfile
+    replacement: Rebuild with a different Go version; defaults may change with it.
+  - id: W-09
+    component: kubelet readiness probes
+    purpose: health checking over HTTPS
+    category: [key-exchange, symmetric]
+    algorithm: TLS without certificate verification
+    evidence: declared (Kubernetes documents that HTTPS probes skip verification); handshake not captured
+    rsa: no
+    owner: platform team
+    replacement: None needed for an algorithm change; listed because it is TLS that authenticates nothing.
+
+  # --- Platform (kind / kubeadm defaults) -------------------------------------
+  - id: P-01
+    component: Kubernetes cluster CA
+    purpose: signs API server, kubelet and client certificates
+    category: [public-key, certificate-signature]
+    algorithm: RSA-2048, sha256WithRSAEncryption
+    evidence: observed
+    rsa: yes
+    owner: platform team (kubeadm default, not chosen)
+    lifetime: 10 years
+    replacement: >-
+      Not tested. Inferred: kubeadm's ClusterConfiguration has an
+      encryptionAlgorithm setting applied when certificates are generated, so
+      a new cluster is the simple path; in-place CA replacement is a manual procedure.
+  - id: P-02
+    component: API server serving certificate
+    purpose: authenticates the API server to kubectl, kubelet and pods
+    category: [public-key, certificate-signature, handshake-signature]
+    algorithm: RSA-2048, sha256WithRSAEncryption, handshake rsa_pss_rsae_sha256; key exchange X25519MLKEM768
+    evidence: observed
+    rsa: yes
+    owner: platform team
+    lifetime: 1 year
+    replacement: See P-01.
+  - id: P-03
+    component: etcd CA and etcd server, peer and client certificates
+    purpose: mutual TLS between the API server and etcd
+    category: [public-key, certificate-signature]
+    algorithm: RSA-2048 (5 certificates inspected on the node)
+    evidence: observed (key sizes); signature algorithm and negotiated TLS not inspected
+    rsa: yes
+    owner: platform team
+    replacement: See P-01.
+  - id: P-04
+    component: front-proxy CA and client certificate
+    purpose: API aggregation layer authentication
+    category: [public-key, certificate-signature]
+    algorithm: RSA-2048
+    evidence: observed (key sizes)
+    rsa: yes
+    owner: platform team
+    replacement: See P-01.
+  - id: P-05
+    component: kubelet serving certificate and API-server-to-kubelet client certificate
+    purpose: authenticates logs, exec and metrics traffic
+    category: [public-key, certificate-signature]
+    algorithm: RSA-2048
+    evidence: observed (key sizes)
+    rsa: yes
+    owner: platform team
+    replacement: See P-01.
+  - id: P-06
+    component: administrator client certificate in the kubeconfig
+    purpose: authenticates the operator to the API server
+    category: [public-key, certificate-signature]
+    algorithm: RSA-2048, sha256WithRSAEncryption, private key embedded in .lab/kubeconfig
+    evidence: observed
+    rsa: yes
+    owner: platform team issues it; every holder of a copy must replace it
+    lifetime: 1 year
+    replacement: Reissue and redistribute to each operator.
+  - id: P-07
+    component: ServiceAccount token signing key
+    purpose: signs the JWTs mounted into every pod, including both lab services
+    category: [token-signature]
+    algorithm: RS256, RSA-2048 (from the cluster JWKS endpoint)
+    evidence: observed
+    rsa: yes
+    owner: platform team
+    replacement: >-
+      Not tested. Inferred: the API server accepts ECDSA signing keys, and
+      rotation needs old and new public keys to overlap while tokens expire.
+    note: Neither lab service uses its token, yet both receive one. Unused is not the same as absent.
+  - id: P-08
+    component: Secrets at rest in etcd
+    purpose: stores the TLS private keys of W-01 and W-02
+    category: [at-rest]
+    algorithm: none - no encryption provider is configured
+    evidence: observed (flag absent from the kube-apiserver manifest)
+    rsa: no
+    owner: platform team
+    replacement: Not applicable. Recorded as an absence of cryptography protecting key material.
+
+  # --- Supply chain ----------------------------------------------------------
+  - id: S-01
+    component: container image and tool pinning
+    purpose: integrity of the kind node image, the Go build image and the kind binary
+    category: [integrity]
+    algorithm: SHA-256 digests and checksum
+    evidence: declared (Justfile, apps/Containerfile)
+    rsa: no
+    owner: repository maintainer
+    replacement: Depends on registry and tooling support for other digest algorithms.
+  - id: S-02
+    component: registry and download transport
+    purpose: TLS to docker.io and github.com when pulling images and kind
+    category: [public-key, certificate-signature, key-exchange]
+    algorithm: not inspected
+    evidence: inferred
+    rsa: unknown
+    owner: external (public WebPKI)
+    replacement: Outside the lab's control.
+
+blind_spots:
+  - The handshake signature on the frontend-to-backend hop is inferred, not observed.
+  - Kubelet client certificates, their rotation and the bootstrap tokens were not inspected.
+  - The contents of the kind node image (containerd, CNI, CoreDNS and their TLS settings) were not inspected.
+  - Pod-to-pod traffic relies solely on application TLS; cluster DNS answers are unauthenticated.
+  - Image signatures are not verified; nothing in the lab checks who published an image.
+  - TLS session resumption and session ticket keys were not examined.
+  - Host-side cryptography (podman storage, disk encryption protecting .lab/) is out of scope and unrecorded.
+  - Client population is unknown. The server cannot tell which clients would fail if the certificate key type changed.

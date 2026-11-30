@@ -1,0 +1,11 @@
+# Downloaded tools and build output.
+bin/
+
+# Disposable lab state: kubeconfig, private keys, certificates, image archives.
+.lab/
+
+# Never commit key material, wherever it ends up.
+*.key
+*.pem
+*.p12
+*.pfx

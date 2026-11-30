@@ -1,0 +1,11 @@
+# Both lab services in one small image; the manifests choose the binary.
+FROM docker.io/library/golang:1.26.2@sha256:7095ad02810845fa35d1fb090b8e57dd20dce4ca36b29b42951802350d2ec90e AS build
+WORKDIR /src
+COPY go.mod ./
+COPY internal ./internal
+COPY apps ./apps
+RUN CGO_ENABLED=0 go build -trimpath -o /out/ ./apps/frontend ./apps/backend
+
+FROM scratch
+COPY --from=build /out/frontend /out/backend /
+USER 65532:65532

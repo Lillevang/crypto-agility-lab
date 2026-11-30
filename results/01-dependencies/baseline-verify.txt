@@ -1,0 +1,10 @@
+# positive
+ok    client trusting the lab CA gets HTTP 200
+ok    frontend -> backend TLS hop succeeds
+ok    TLS 1.3 handshake with RSA signature algorithms
+ok    TLS 1.2 with ECDHE key exchange is still accepted
+# negative
+ok    client without the lab CA rejects the certificate
+ok    certificate is not valid for another hostname
+ok    client offering only ECDSA signature algorithms cannot connect
+ok    TLS 1.2 with static RSA key exchange is refused
