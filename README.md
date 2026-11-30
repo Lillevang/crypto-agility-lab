@@ -60,4 +60,4 @@ results/        sanitised evidence from executed runs
 ```
 
 All generated state (kubeconfig, private keys, certificates) lives in `.lab/`
-and is gitignored. The keys are disposable and must not be reused elsewhere.
+and is gitignored. The keys are disposable and must not be reused elsewhere
