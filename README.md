@@ -15,6 +15,10 @@ compliance.
 | [01](experiments/01-dependencies/) | Can we identify where an algorithm is used and what replacing it would entail? | baseline implemented |
 | 02–07 | Inventory automation, platform abstraction, trust rotation, identity, post-quantum, fire drill | planned |
 
+The experiment 01 baseline:
+
+![Lab architecture: a probe on the host calls the frontend over TLS 1.3, which calls the backend over TLS 1.3. Both services present RSA-2048 certificates signed by one RSA-4096 root](docs/diagrams/01-lab-architecture.png)
+
 ## Prerequisites
 
 Developed and verified on Fedora 44 (x86_64) with rootless podman. Other
@@ -57,6 +61,7 @@ internal/       code shared by the services and the probe
 tools/probe/    traffic probe recording availability and negotiated TLS
 experiments/    one directory per experiment
 results/        sanitised evidence from executed runs
+docs/diagrams/  drawio sources and exported PNGs; `just diagrams` re-exports
 ```
 
 All generated state (kubeconfig, private keys, certificates) lives in `.lab/`

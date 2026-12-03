@@ -20,15 +20,7 @@ The starting point is no cluster and no `.lab/` directory.
 
 What gets built:
 
-```text
-host                         kind node (podman container)
-+--------+   TLS    +------------------+   TLS    +-----------------+
-| probe  | -------> | frontend :8443   | -------> | backend :8443   |
-| curl   |  :8443   | cert: RSA-2048   |          | cert: RSA-2048  |
-+--------+          +------------------+          +-----------------+
- trusts ca.crt        trusts ca.crt (ConfigMap)
-                    both certificates issued by one RSA-4096 root (openssl)
-```
+![Lab architecture: a probe on the host calls the frontend over TLS 1.3, which calls the backend over TLS 1.3. Both services present RSA-2048 certificates signed by one RSA-4096 root; the probe and the frontend each hold a hand-copied ca.crt](../../docs/diagrams/01-lab-architecture.png)
 
 - Both services are small Go programs using only the standard library. Each
   terminates TLS itself and reads its certificate and key once at startup.
@@ -120,6 +112,8 @@ RSA-2048 certificates (11 on the node, 1 in the kubeconfig) plus an RS256
 token signing key, without being asked. The hypothesis holds for this
 environment: most RSA usage is in the platform's defaults.
 
+![Certificates the lab created (3) compared with what kubeadm created (12 certificates and 1 token signing key)](../../docs/diagrams/03-built-vs-platform.png)
+
 ### Where RSA is not
 
 - **Key exchange is already hybrid post-quantum.** Both hops negotiated
@@ -133,6 +127,8 @@ environment: most RSA usage is in the platform's defaults.
 So "replace RSA" in this lab means replacing certificates, trust anchors and a
 token signing key. It does not touch confidentiality of traffic in transit.
 
+![The six cryptographic roles in the lab. Authentication (certificate public key, certificate signature, handshake signature, token signature) uses RSA in all four; confidentiality (key exchange, record protection) uses none](../../docs/diagrams/02-rsa-by-role.png)
+
 ### Ownership gaps
 
 Four entries have no clear owner:
@@ -144,6 +140,8 @@ Four entries have no clear owner:
 - **W-06 and W-07, key exchange and cipher selection.** These are library
   defaults. They are good defaults today, but nobody decided on them and a Go
   upgrade can change them.
+
+![All 19 inventory entries grouped by owner: application team 4, platform team 9, nobody 4, outside the lab 2](../../docs/diagrams/04-ownership-map.png)
 
 ### What replacing RSA would entail (estimate, not measured)
 
@@ -161,6 +159,8 @@ One compatibility fact is measured: a client that offers only ECDSA signature
 algorithms cannot connect today. The mirror case, an RSA-only client after a
 switch to ECDSA, is therefore a real risk, and the server has no record of
 which clients exist.
+
+![The eight workload migration steps in order, three of them restarts, with the ordering trap marked on step 4. Estimate, not measured](../../docs/diagrams/05-workload-migration-steps.png)
 
 ### Environment
 

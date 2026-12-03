@@ -39,6 +39,8 @@ cluster-up: tools
     set -euo pipefail
     mkdir -p "{{lab}}"
     if kind get clusters 2>/dev/null | grep -qx "{{cluster}}"; then
+      # A node container left stopped (e.g. after a reboot) must be started first.
+      podman start "{{cluster}}-control-plane" >/dev/null
       kind export kubeconfig --name "{{cluster}}" >/dev/null
     else
       kind create cluster --name "{{cluster}}" --image "{{node_image}}" --config "{{root}}/infra/kind/cluster.yaml"
@@ -52,6 +54,7 @@ cluster-down:
 # Build the service image and load it into the cluster
 build:
     podman build -q -t "{{image}}" -f "{{root}}/apps/Containerfile" "{{root}}"
+    rm -f "{{lab}}/apps.tar" # podman save refuses to overwrite an existing archive
     podman save -o "{{lab}}/apps.tar" "{{image}}"
     kind load image-archive "{{lab}}/apps.tar" --name "{{cluster}}"
     go build -o "{{root}}/bin/probe" "{{root}}/tools/probe"
@@ -82,3 +85,7 @@ probe count="30" out=(lab / "probe.jsonl"):
 # Remove the cluster and all generated lab state, including private keys
 down: cluster-down
     rm -rf "{{lab}}"
+
+# Re-export docs/diagrams/*.drawio to PNG (needs the drawio desktop CLI and the Inter and JetBrains Mono fonts)
+diagrams:
+    cd "{{root}}/docs/diagrams" && for f in *.drawio; do drawio --export --format png --scale 2 --border 24 --output "${f%.drawio}.png" "$f"; done
