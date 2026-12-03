@@ -107,12 +107,17 @@ not and 1 (registry transport) was not inspected.
 | Workloads we built | 5 (W-01 to W-05) | 2 service certificates, 1 root CA, the copies of that root, the handshake signature |
 | Platform we did not configure | 7 (P-01 to P-07) | cluster CA, API server, etcd, front-proxy, kubelet, admin kubeconfig, ServiceAccount token signing |
 
-Counted as certificates: the lab created 3. Kubeadm created 12 more
-RSA-2048 certificates (11 on the node, 1 in the kubeconfig) plus an RS256
-token signing key, without being asked. The hypothesis holds for this
+Counted as certificates: the lab created 3. The platform created 17 more, all
+RSA-2048: 15 from kubeadm (three CAs, the certificates they sign, and five
+client certificates embedded in kubeconfig files) and 2 that the kubelet
+generates for itself (a serving certificate and a one-off CA). On top of that
+comes an RS256 token signing key. None of it was asked for. The first pass on
+2026-11-30 counted 12; a recount on 2026-12-03 found the kubeconfig client
+certificates for the scheduler, controller manager, kubelet and super-admin,
+and the kubelet's CA. The hypothesis holds for this
 environment: most RSA usage is in the platform's defaults.
 
-![Certificates the lab created (3) compared with what kubeadm created (12 certificates and 1 token signing key)](../../docs/diagrams/03-built-vs-platform.png)
+![Certificates the lab created (3) compared with what the platform created (17 certificates and 1 token signing key)](../../docs/diagrams/03-built-vs-platform.png)
 
 ### Where RSA is not
 
@@ -125,7 +130,9 @@ environment: most RSA usage is in the platform's defaults.
   only: certificate signatures, handshake signatures and token signatures.
 
 So "replace RSA" in this lab means replacing certificates, trust anchors and a
-token signing key. It does not touch confidentiality of traffic in transit.
+token signing key. Recorded sessions could not be decrypted through an RSA
+break, since RSA protects no session key here. Forged certificates would still
+allow impersonation and active interception of new connections.
 
 ![The six cryptographic roles in the lab. Authentication (certificate public key, certificate signature, handshake signature, token signature) uses RSA in all four; confidentiality (key exchange, record protection) uses none](../../docs/diagrams/02-rsa-by-role.png)
 
@@ -147,9 +154,11 @@ Four entries have no clear owner:
 
 Workloads: generate a new root, add it to every trust copy, restart the
 frontend, reissue two leaf certificates, update two Secrets, restart both
-pods, remove the old root, restart the frontend again. All manual, at least
-three restarts, and the ordering matters: reissuing a leaf before the new root
-is distributed breaks the hop.
+pods, remove the old root, restart the frontend again. All manual, four pod
+restarts in three rounds (frontend three times, backend once), and the
+ordering matters: deploying a reissued leaf before the new root is distributed
+breaks the hop. The procedure trusts both roots for a while, which suits a
+planned migration and not a case where the old root must be distrusted at once.
 
 Platform: no in-place path was tested. The inferred simple path is recreating
 the cluster with a different kubeadm key algorithm, which in a real
@@ -160,7 +169,7 @@ algorithms cannot connect today. The mirror case, an RSA-only client after a
 switch to ECDSA, is therefore a real risk, and the server has no record of
 which clients exist.
 
-![The eight workload migration steps in order, three of them restarts, with the ordering trap marked on step 4. Estimate, not measured](../../docs/diagrams/05-workload-migration-steps.png)
+![The eight workload migration steps in order, with four pod restarts in three rounds and the ordering trap marked on steps 5 and 6. Estimate, not measured](../../docs/diagrams/05-workload-migration-steps.png)
 
 ### Environment
 
@@ -179,7 +188,7 @@ which clients exist.
   they thought to look at.
 - The handshake signature on the internal hop is inferred; Go does not expose
   it.
-- Not inspected: kubelet client certificates and rotation, the contents of the
+- Not inspected: certificate rotation, the contents of the
   node image (containerd, CNI, CoreDNS), registry transport, session
   resumption, host-side storage encryption.
 - Image signatures are not verified anywhere.

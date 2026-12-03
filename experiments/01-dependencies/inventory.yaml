@@ -1,5 +1,6 @@
 # Manual cryptographic dependency inventory for the experiment 01 baseline.
 # Compiled by hand on 2026-11-30 from the commands in README.md.
+# Revised 2026-12-03: a recount found 17 platform certificates, not 12 (P-05, P-06).
 #
 # category:  certificate-signature | public-key | handshake-signature |
 #            key-exchange | symmetric | token-signature | integrity | at-rest
@@ -147,24 +148,31 @@ dependencies:
     owner: platform team
     replacement: See P-01.
   - id: P-05
-    component: kubelet serving certificate and API-server-to-kubelet client certificate
+    component: kubelet serving certificate, its self-signed CA, and the API-server-to-kubelet client certificate
     purpose: authenticates logs, exec and metrics traffic
     category: [public-key, certificate-signature]
-    algorithm: RSA-2048
-    evidence: observed (key sizes)
-    rsa: yes
-    owner: platform team
-    replacement: See P-01.
-  - id: P-06
-    component: administrator client certificate in the kubeconfig
-    purpose: authenticates the operator to the API server
-    category: [public-key, certificate-signature]
-    algorithm: RSA-2048, sha256WithRSAEncryption, private key embedded in .lab/kubeconfig
+    algorithm: >-
+      RSA-2048 (3 certificates). The kubelet generates its serving certificate
+      and a one-off CA to sign it; that CA is outside the cluster CA hierarchy.
     evidence: observed
     rsa: yes
-    owner: platform team issues it; every holder of a copy must replace it
+    owner: platform team
     lifetime: 1 year
-    replacement: Reissue and redistribute to each operator.
+    replacement: See P-01 for the client certificate. Not tested for the kubelet-generated pair.
+  - id: P-06
+    component: client certificates embedded in kubeconfig files
+    purpose: authenticates the administrator, super-admin, controller manager, scheduler and kubelet to the API server
+    category: [public-key, certificate-signature]
+    algorithm: >-
+      RSA-2048, sha256WithRSAEncryption (5 certificates, all issued by P-01).
+      The administrator certificate and its private key are also copied into
+      .lab/kubeconfig on the host.
+    evidence: observed
+    rsa: yes
+    owner: platform team issues them; every holder of an administrator kubeconfig copy must replace it
+    lifetime: 1 year
+    replacement: Reissue (see P-01) and redistribute the administrator kubeconfig to each operator.
+    note: The first pass on 2026-11-30 recorded only the administrator certificate.
   - id: P-07
     component: ServiceAccount token signing key
     purpose: signs the JWTs mounted into every pod, including both lab services
@@ -209,7 +217,7 @@ dependencies:
 
 blind_spots:
   - The handshake signature on the frontend-to-backend hop is inferred, not observed.
-  - Kubelet client certificates, their rotation and the bootstrap tokens were not inspected.
+  - Certificate rotation (kubelet client and serving certificates) and the bootstrap tokens were not inspected.
   - The contents of the kind node image (containerd, CNI, CoreDNS and their TLS settings) were not inspected.
   - Pod-to-pod traffic relies solely on application TLS; cluster DNS answers are unauthenticated.
   - Image signatures are not verified; nothing in the lab checks who published an image.
