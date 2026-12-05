@@ -1,0 +1,408 @@
+{
+  "collector": "tls-scan-pod",
+  "access_level": "network",
+  "collected_at": "2026-12-05T14:28:19Z",
+  "certificates": [
+    {
+      "fingerprint_sha256": "e5fdbc67173732c237d768d7d5d0bbff31cd1a878cf024c43b26468f9177f6f0",
+      "subject": "CN=backend,O=Crypto Agility Lab",
+      "issuer": "CN=Lab Root CA 01 (RSA),O=Crypto Agility Lab",
+      "subject_cn": "backend",
+      "issuer_cn": "Lab Root CA 01 (RSA)",
+      "public_key": "RSA-2048",
+      "signature_algorithm": "SHA256-RSA",
+      "not_before": "2026-11-30T19:11:57Z",
+      "not_after": "2027-02-28T19:11:57Z",
+      "is_ca": false,
+      "self_signed": false,
+      "occurrences": [
+        {
+          "location": "tls://10.244.0.5:8443",
+          "encoding": "pem"
+        },
+        {
+          "location": "tls://10.96.80.170:8443",
+          "encoding": "pem"
+        }
+      ]
+    },
+    {
+      "fingerprint_sha256": "6f1ab4945fd74166cd4dbae598911a41b68bc21ba0a1abde5a50be907bf8ada2",
+      "subject": "CN=frontend,O=Crypto Agility Lab",
+      "issuer": "CN=Lab Root CA 01 (RSA),O=Crypto Agility Lab",
+      "subject_cn": "frontend",
+      "issuer_cn": "Lab Root CA 01 (RSA)",
+      "public_key": "RSA-2048",
+      "signature_algorithm": "SHA256-RSA",
+      "not_before": "2026-11-30T19:11:57Z",
+      "not_after": "2027-02-28T19:11:57Z",
+      "is_ca": false,
+      "self_signed": false,
+      "occurrences": [
+        {
+          "location": "tls://10.244.0.6:8443",
+          "encoding": "pem"
+        },
+        {
+          "location": "tls://10.89.0.3:30443",
+          "encoding": "pem"
+        },
+        {
+          "location": "tls://10.96.172.23:8443",
+          "encoding": "pem"
+        }
+      ]
+    },
+    {
+      "fingerprint_sha256": "3e748eb19ebbcf4834b4f04f9062db5813f1d0360d90a114776b8191eafcded8",
+      "subject": "CN=crypto-lab-control-plane@1796317718",
+      "issuer": "CN=crypto-lab-control-plane-ca@1796317718",
+      "subject_cn": "crypto-lab-control-plane@1796317718",
+      "issuer_cn": "crypto-lab-control-plane-ca@1796317718",
+      "public_key": "RSA-2048",
+      "signature_algorithm": "SHA256-RSA",
+      "not_before": "2026-12-03T16:08:38Z",
+      "not_after": "2027-12-03T16:08:38Z",
+      "is_ca": false,
+      "self_signed": false,
+      "occurrences": [
+        {
+          "location": "tls://10.89.0.3:10250",
+          "encoding": "pem"
+        }
+      ]
+    },
+    {
+      "fingerprint_sha256": "6d239852f7e09466c04a18ebeb97a650bdc0c8c6486bf5117b6f09b171b8c777",
+      "subject": "CN=crypto-lab-control-plane-ca@1796317718",
+      "issuer": "CN=crypto-lab-control-plane-ca@1796317718",
+      "subject_cn": "crypto-lab-control-plane-ca@1796317718",
+      "issuer_cn": "crypto-lab-control-plane-ca@1796317718",
+      "public_key": "RSA-2048",
+      "signature_algorithm": "SHA256-RSA",
+      "not_before": "2026-12-03T16:08:38Z",
+      "not_after": "2027-12-03T16:08:38Z",
+      "is_ca": true,
+      "self_signed": true,
+      "occurrences": [
+        {
+          "location": "tls://10.89.0.3:10250",
+          "encoding": "pem"
+        }
+      ]
+    },
+    {
+      "fingerprint_sha256": "da76ef68a38156e326a880baee165e599b06278cba9c404ae9feb2516101aff5",
+      "subject": "CN=crypto-lab-control-plane",
+      "issuer": "CN=etcd-ca",
+      "subject_cn": "crypto-lab-control-plane",
+      "issuer_cn": "etcd-ca",
+      "public_key": "RSA-2048",
+      "signature_algorithm": "SHA256-RSA",
+      "not_before": "2026-12-03T17:03:38Z",
+      "not_after": "2027-12-03T17:08:38Z",
+      "is_ca": false,
+      "self_signed": false,
+      "occurrences": [
+        {
+          "location": "tls://10.89.0.3:2379",
+          "encoding": "pem"
+        }
+      ]
+    },
+    {
+      "fingerprint_sha256": "e28526cacf26507634e17d8acb0d6e176c303333ed0218264419f8512357694e",
+      "subject": "CN=crypto-lab-control-plane",
+      "issuer": "CN=etcd-ca",
+      "subject_cn": "crypto-lab-control-plane",
+      "issuer_cn": "etcd-ca",
+      "public_key": "RSA-2048",
+      "signature_algorithm": "SHA256-RSA",
+      "not_before": "2026-12-03T17:03:38Z",
+      "not_after": "2027-12-03T17:08:38Z",
+      "is_ca": false,
+      "self_signed": false,
+      "occurrences": [
+        {
+          "location": "tls://10.89.0.3:2380",
+          "encoding": "pem"
+        }
+      ]
+    },
+    {
+      "fingerprint_sha256": "a2b8f7b69c06384de88cab30560acfd2246402a2a57736f6425ed6175c91f4a2",
+      "subject": "CN=kube-apiserver",
+      "issuer": "CN=kubernetes",
+      "subject_cn": "kube-apiserver",
+      "issuer_cn": "kubernetes",
+      "public_key": "RSA-2048",
+      "signature_algorithm": "SHA256-RSA",
+      "not_before": "2026-12-03T17:03:38Z",
+      "not_after": "2027-12-03T17:08:38Z",
+      "is_ca": false,
+      "self_signed": false,
+      "occurrences": [
+        {
+          "location": "tls://10.89.0.3:6443",
+          "encoding": "pem"
+        },
+        {
+          "location": "tls://10.96.0.1:443",
+          "encoding": "pem"
+        }
+      ]
+    }
+  ],
+  "public_keys": null,
+  "private_key_locations": null,
+  "tokens": null,
+  "tls_endpoints": [
+    {
+      "location": "tls://10.244.0.5:8443",
+      "negotiated_version": "TLS 1.3",
+      "negotiated_cipher_suite": "TLS_AES_128_GCM_SHA256",
+      "negotiated_group": "X25519MLKEM768",
+      "supported_versions": [
+        "TLS 1.2",
+        "TLS 1.3"
+      ],
+      "supported_tls13_groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024",
+        "X25519",
+        "CurveP256",
+        "CurveP384",
+        "CurveP521"
+      ],
+      "supported_tls12_cipher_suites": [
+        "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+        "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+        "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+        "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+        "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+      ]
+    },
+    {
+      "location": "tls://10.244.0.6:8443",
+      "negotiated_version": "TLS 1.3",
+      "negotiated_cipher_suite": "TLS_AES_128_GCM_SHA256",
+      "negotiated_group": "X25519MLKEM768",
+      "supported_versions": [
+        "TLS 1.2",
+        "TLS 1.3"
+      ],
+      "supported_tls13_groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024",
+        "X25519",
+        "CurveP256",
+        "CurveP384",
+        "CurveP521"
+      ],
+      "supported_tls12_cipher_suites": [
+        "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+        "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+        "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+        "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+        "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+      ]
+    },
+    {
+      "location": "tls://10.89.0.3:2379",
+      "negotiated_version": "TLS 1.3",
+      "negotiated_cipher_suite": "TLS_AES_128_GCM_SHA256",
+      "negotiated_group": "X25519MLKEM768",
+      "supported_versions": [
+        "TLS 1.3"
+      ],
+      "supported_tls13_groups": [
+        "X25519MLKEM768",
+        "X25519",
+        "CurveP256",
+        "CurveP384",
+        "CurveP521"
+      ]
+    },
+    {
+      "location": "tls://10.89.0.3:2380",
+      "negotiated_version": "TLS 1.3",
+      "negotiated_cipher_suite": "TLS_AES_128_GCM_SHA256",
+      "negotiated_group": "X25519MLKEM768",
+      "supported_versions": [
+        "TLS 1.3"
+      ],
+      "supported_tls13_groups": [
+        "X25519MLKEM768",
+        "X25519",
+        "CurveP256",
+        "CurveP384",
+        "CurveP521"
+      ]
+    },
+    {
+      "location": "tls://10.89.0.3:6443",
+      "negotiated_version": "TLS 1.3",
+      "negotiated_cipher_suite": "TLS_AES_128_GCM_SHA256",
+      "negotiated_group": "X25519MLKEM768",
+      "supported_versions": [
+        "TLS 1.2",
+        "TLS 1.3"
+      ],
+      "supported_tls13_groups": [
+        "X25519MLKEM768",
+        "X25519",
+        "CurveP256",
+        "CurveP384",
+        "CurveP521"
+      ],
+      "supported_tls12_cipher_suites": [
+        "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+        "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+        "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+        "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+        "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+      ]
+    },
+    {
+      "location": "tls://10.89.0.3:10250",
+      "negotiated_version": "TLS 1.3",
+      "negotiated_cipher_suite": "TLS_AES_128_GCM_SHA256",
+      "negotiated_group": "X25519MLKEM768",
+      "supported_versions": [
+        "TLS 1.2",
+        "TLS 1.3"
+      ],
+      "supported_tls13_groups": [
+        "X25519MLKEM768",
+        "X25519",
+        "CurveP256",
+        "CurveP384",
+        "CurveP521"
+      ],
+      "supported_tls12_cipher_suites": [
+        "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+        "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+        "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+        "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+        "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+      ]
+    },
+    {
+      "location": "tls://10.89.0.3:30443",
+      "negotiated_version": "TLS 1.3",
+      "negotiated_cipher_suite": "TLS_AES_128_GCM_SHA256",
+      "negotiated_group": "X25519MLKEM768",
+      "supported_versions": [
+        "TLS 1.2",
+        "TLS 1.3"
+      ],
+      "supported_tls13_groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024",
+        "X25519",
+        "CurveP256",
+        "CurveP384",
+        "CurveP521"
+      ],
+      "supported_tls12_cipher_suites": [
+        "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+        "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+        "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+        "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+        "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+      ]
+    },
+    {
+      "location": "tls://10.96.0.1:443",
+      "negotiated_version": "TLS 1.3",
+      "negotiated_cipher_suite": "TLS_AES_128_GCM_SHA256",
+      "negotiated_group": "X25519MLKEM768",
+      "supported_versions": [
+        "TLS 1.2",
+        "TLS 1.3"
+      ],
+      "supported_tls13_groups": [
+        "X25519MLKEM768",
+        "X25519",
+        "CurveP256",
+        "CurveP384",
+        "CurveP521"
+      ],
+      "supported_tls12_cipher_suites": [
+        "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+        "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+        "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+        "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+        "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+      ]
+    },
+    {
+      "location": "tls://10.96.172.23:8443",
+      "negotiated_version": "TLS 1.3",
+      "negotiated_cipher_suite": "TLS_AES_128_GCM_SHA256",
+      "negotiated_group": "X25519MLKEM768",
+      "supported_versions": [
+        "TLS 1.2",
+        "TLS 1.3"
+      ],
+      "supported_tls13_groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024",
+        "X25519",
+        "CurveP256",
+        "CurveP384",
+        "CurveP521"
+      ],
+      "supported_tls12_cipher_suites": [
+        "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+        "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+        "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+        "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+        "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+      ]
+    },
+    {
+      "location": "tls://10.96.80.170:8443",
+      "negotiated_version": "TLS 1.3",
+      "negotiated_cipher_suite": "TLS_AES_128_GCM_SHA256",
+      "negotiated_group": "X25519MLKEM768",
+      "supported_versions": [
+        "TLS 1.2",
+        "TLS 1.3"
+      ],
+      "supported_tls13_groups": [
+        "X25519MLKEM768",
+        "SecP256r1MLKEM768",
+        "SecP384r1MLKEM1024",
+        "X25519",
+        "CurveP256",
+        "CurveP384",
+        "CurveP521"
+      ],
+      "supported_tls12_cipher_suites": [
+        "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+        "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+        "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+        "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+        "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+      ]
+    }
+  ],
+  "open_non_tls": [
+    "10.244.0.3:53 context deadline exceeded",
+    "10.244.0.3:8080 tls: first record does not look like a TLS handshake",
+    "10.244.0.3:8181 tls: first record does not look like a TLS handshake",
+    "10.244.0.3:9153 tls: first record does not look like a TLS handshake",
+    "10.244.0.4:53 context deadline exceeded",
+    "10.244.0.4:8080 tls: first record does not look like a TLS handshake",
+    "10.244.0.4:8181 tls: first record does not look like a TLS handshake",
+    "10.244.0.4:9153 tls: first record does not look like a TLS handshake",
+    "10.89.0.3:10256 tls: first record does not look like a TLS handshake",
+    "10.96.0.10:53 context deadline exceeded",
+    "10.96.0.10:9153 tls: first record does not look like a TLS handshake"
+  ]
+}

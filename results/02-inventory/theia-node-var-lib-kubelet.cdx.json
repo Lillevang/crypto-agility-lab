@@ -1,0 +1,4062 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:a77fe27e-8819-4c20-8c01-12cced47a499",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-05T14:37:41Z",
+    "tools": {
+      "services": [
+        {
+          "provider": {
+            "name": "PQCA"
+          },
+          "name": "cbomkit-theia",
+          "version": "edge",
+          "services": [
+            {
+              "name": "Certificate File Plugin"
+            },
+            {
+              "name": "Secret Detection Plugin"
+            },
+            {
+              "name": "OpenSSL Config Plugin"
+            },
+            {
+              "name": "Problematic CA Detection Plugin"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "3e863911-8327-4863-967b-1467bb4a6ed8",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet-client-2026-12-03-17-08-38.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "107fb4f3-6011-4884-b028-68c2ca48c0ba",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet-client-2026-12-03-17-08-38.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "fca549b6-0784-45f4-bc05-ba8ac0b64c9a",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet-client-2026-12-03-17-08-38.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "4e507afa-9cc6-4f43-8a6c-a7586a9bb2ea",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet-client-2026-12-03-17-08-38.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "c5f348e4-ad7a-47d4-b08a-1c875e78ed63",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet-client-2026-12-03-17-08-38.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "4e507afa-9cc6-4f43-8a6c-a7586a9bb2ea",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAssw7YXXzdWiN9DidTtFfycA08hyWrEZWqQe4IJgkpi1/GpK8CVdJ8vwXbR13lOxCKSPfCqMzO981pKicHiLVQt17AItphlT4J0CCK01UFn5skKbtpRLVIfdRI+RSTu3vPD+K5/K+FSiYk0fpuHQbMrY0REjtQ58iRxN4m4kFUS8oYIoVwsggazCtk7695vlYLYUf3p5G/pdsd1Vy0Hlxb5xkqjfAzkLJuFABgcBcqNVx/s/a1tCPsOmYSZFUi5xBCUMwxfmsaQgO1fhWMgtd54w0uLSyuWv/09OKLzL4+xfz+DJoDJr7TYY0rfT1aKAuKyrGRHfDv1WcguduFfba6QIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "ccb789fd-b8c4-40dc-b3d5-dfec630f7dbf",
+      "type": "cryptographic-asset",
+      "name": "system:node:crypto-lab-control-plane",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet-client-2026-12-03-17-08-38.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "system:node:crypto-lab-control-plane",
+          "issuerName": "kubernetes",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2027-12-03T17:08:38Z",
+          "signatureAlgorithmRef": "fca549b6-0784-45f4-bc05-ba8ac0b64c9a",
+          "subjectPublicKeyRef": "c5f348e4-ad7a-47d4-b08a-1c875e78ed63",
+          "certificateFormat": "X.509",
+          "certificateExtension": "pem"
+        }
+      }
+    },
+    {
+      "bom-ref": "701948ca-165b-4607-9d9b-b8a7aa96ec08",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet-client-current.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "91c0fa3b-23f5-45b0-bdc2-1e079265a170",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet-client-current.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "c68c49ae-4d47-4367-b3aa-514040aebadc",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet-client-current.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "874334eb-e1e3-4e00-a88c-8a69788f4ca2",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet-client-current.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "57822313-47a6-47e0-b87f-9d76b4218367",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet-client-current.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "874334eb-e1e3-4e00-a88c-8a69788f4ca2",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAssw7YXXzdWiN9DidTtFfycA08hyWrEZWqQe4IJgkpi1/GpK8CVdJ8vwXbR13lOxCKSPfCqMzO981pKicHiLVQt17AItphlT4J0CCK01UFn5skKbtpRLVIfdRI+RSTu3vPD+K5/K+FSiYk0fpuHQbMrY0REjtQ58iRxN4m4kFUS8oYIoVwsggazCtk7695vlYLYUf3p5G/pdsd1Vy0Hlxb5xkqjfAzkLJuFABgcBcqNVx/s/a1tCPsOmYSZFUi5xBCUMwxfmsaQgO1fhWMgtd54w0uLSyuWv/09OKLzL4+xfz+DJoDJr7TYY0rfT1aKAuKyrGRHfDv1WcguduFfba6QIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "4ac7120c-fb43-497d-b9f5-6f53c00f8eaa",
+      "type": "cryptographic-asset",
+      "name": "system:node:crypto-lab-control-plane",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet-client-current.pem"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "system:node:crypto-lab-control-plane",
+          "issuerName": "kubernetes",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2027-12-03T17:08:38Z",
+          "signatureAlgorithmRef": "c68c49ae-4d47-4367-b3aa-514040aebadc",
+          "subjectPublicKeyRef": "57822313-47a6-47e0-b87f-9d76b4218367",
+          "certificateFormat": "X.509",
+          "certificateExtension": "pem"
+        }
+      }
+    },
+    {
+      "bom-ref": "cb7f42c1-9b45-4992-b8a5-a74ea5b73079",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "9e20a577-3711-4b15-b0b4-2cd7a2771a1f",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "6a776275-76b5-43da-bdd4-516cd6c059da",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "f63f6860-d37a-414a-af3f-a4219042d548",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "1c10cef5-3630-457e-9d15-4c29289182ba",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "f63f6860-d37a-414a-af3f-a4219042d548",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvQWavBEJN21O66m8xlT3TuN3/JfKJ8o8Ev87GJXMA5lEMH5aW43XommfX3wb0IL9AmaYlSbrhpcluzmXWFQtf8VsDedHrP+IiNnKx22CQgcNmdKzFcnX0SVVynZtvL/JfkM/3L2i8OHSoMmSP6Iovzv4bIsbcw9P1ESNQeKNp3hMGNw9+hj28tEeympiyO6MFsvFT26OicYWmWfh1yYBjbiTWtbB735NXmABBUjJDOGGH6bs0VQZA+9IPcf6eJA5Ew7+H7TzzlBwekVh+li3cJUKsVBZR4aeXFnwpvqRErp9kKv5bJRY0lwkvIAV1g5sd9s9iKTkLmZs5/JV9WadrQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "25735def-8fd2-4e8d-a44a-d8dc147e3987",
+      "type": "cryptographic-asset",
+      "name": "crypto-lab-control-plane@1796317718",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "crypto-lab-control-plane@1796317718",
+          "issuerName": "crypto-lab-control-plane-ca@1796317718",
+          "notValidBefore": "2026-12-03T16:08:38Z",
+          "notValidAfter": "2027-12-03T16:08:38Z",
+          "signatureAlgorithmRef": "6a776275-76b5-43da-bdd4-516cd6c059da",
+          "subjectPublicKeyRef": "1c10cef5-3630-457e-9d15-4c29289182ba",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "2672c3a5-83da-4098-a4b4-a7e1fdf93bc6",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "90c75d0e-1b92-44ba-b2da-37a9ee1a8af1",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "9a06c803-d328-4769-9000-98627334a71a",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "00ba631a-c025-4439-b156-b13266596006",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "3add7c9a-abc6-4288-ae08-467688b8f98c",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "00ba631a-c025-4439-b156-b13266596006",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAl0qtsHqSPVAuqRgRqmU4d7PMVZG4HtknksuyZ/SMhE+aPQQFS4wmHHhY5h99tm2DyFiwARBxY7+WHX4ra4Az+Sfjsv93RS0yGoq/g/mO5jin37u5XB5lybdZa5hqnAHqBtEZFqo/y0OHAZSuuDVPHx23iZpfeOp9MG10zjvhCp3LtF7uKCVpT7AsxJdWM02bKIj5iAwmad8F5zbYtpZdWLXvLJAGx2j8mPK7+nr7yZFRcGhHZh1uujehDz+tjC4PmfjS7IrI2X/o5uobVRSlCuYZJk1UOgF1CjJb1jsFh1dKMOlKscjBWpey2x4qKf7+J+Ty5A6B2qNATKfvZGh6xwIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "ed68c2f4-9cd8-4107-b262-ae600e64a8ff",
+      "type": "cryptographic-asset",
+      "name": "crypto-lab-control-plane-ca@1796317718",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "crypto-lab-control-plane-ca@1796317718",
+          "issuerName": "crypto-lab-control-plane-ca@1796317718",
+          "notValidBefore": "2026-12-03T16:08:38Z",
+          "notValidAfter": "2027-12-03T16:08:38Z",
+          "signatureAlgorithmRef": "9a06c803-d328-4769-9000-98627334a71a",
+          "subjectPublicKeyRef": "3add7c9a-abc6-4288-ae08-467688b8f98c",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "4fb551a4-e1f8-47db-a6e2-bd545e31ba47",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~projected/kube-api-access-tm9t5/..2026_12_05_14_08_26.2558838783/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "d23f51b1-12ad-416d-8ce8-8d8bf0d3258c",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~projected/kube-api-access-tm9t5/..2026_12_05_14_08_26.2558838783/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "b78505ac-1435-46a2-a76f-720755971ef0",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~projected/kube-api-access-tm9t5/..2026_12_05_14_08_26.2558838783/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "51b17d35-cf56-485c-a375-01e565c7db2f",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~projected/kube-api-access-tm9t5/..2026_12_05_14_08_26.2558838783/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "d61a8276-c6fb-459e-a921-4623080d360e",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~projected/kube-api-access-tm9t5/..2026_12_05_14_08_26.2558838783/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "51b17d35-cf56-485c-a375-01e565c7db2f",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm0e7Pv/5A7R/BEOZaj3J60fbyJSRwUFRQKW2s6TQNCBu8gh0pxSINxHPhdL4Wf5qJBdH/Eq6QZRSsS7vEpsQXxciw+F8KeIfO+49usazB2yh8Slp5wgaa6rxS+C9PnXhPjzbiPUrm0Pk7mdAaw4WbJWvDvBZm/JEloGNABKZrzxjzCjeSpGaehGln3z2JtGNxWJnotXObx6bI84XYjyTYDHPTc8u/ouN3PidEZHSWqPfyysFDcQysSjM4wTNX7XJ/5vsgcE+Xn8bXyxqv2XKIPmpI7zn92BKj8NwTn2iQYDq0YtEIEglwQgBFG9Eeusl94KROyD7dZaIQkygYABSyQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "15fdf530-208b-49a9-baa4-b5708b338db1",
+      "type": "cryptographic-asset",
+      "name": "kubernetes",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~projected/kube-api-access-tm9t5/..2026_12_05_14_08_26.2558838783/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kubernetes",
+          "issuerName": "kubernetes",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2036-11-30T17:08:38Z",
+          "signatureAlgorithmRef": "b78505ac-1435-46a2-a76f-720755971ef0",
+          "subjectPublicKeyRef": "d61a8276-c6fb-459e-a921-4623080d360e",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "41ebb562-7e2b-4aae-b54f-15162c40e4a0",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~projected/kube-api-access-tm9t5/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "0d562382-d456-4ecc-ab57-677790b37982",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~projected/kube-api-access-tm9t5/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "65f762ca-bebb-4741-9b66-94171d9854be",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~projected/kube-api-access-tm9t5/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "36fdd973-6534-4df6-a385-565b56a2aa23",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~projected/kube-api-access-tm9t5/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "f2e2a8bf-6708-46f4-900b-100484503a4a",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~projected/kube-api-access-tm9t5/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "36fdd973-6534-4df6-a385-565b56a2aa23",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm0e7Pv/5A7R/BEOZaj3J60fbyJSRwUFRQKW2s6TQNCBu8gh0pxSINxHPhdL4Wf5qJBdH/Eq6QZRSsS7vEpsQXxciw+F8KeIfO+49usazB2yh8Slp5wgaa6rxS+C9PnXhPjzbiPUrm0Pk7mdAaw4WbJWvDvBZm/JEloGNABKZrzxjzCjeSpGaehGln3z2JtGNxWJnotXObx6bI84XYjyTYDHPTc8u/ouN3PidEZHSWqPfyysFDcQysSjM4wTNX7XJ/5vsgcE+Xn8bXyxqv2XKIPmpI7zn92BKj8NwTn2iQYDq0YtEIEglwQgBFG9Eeusl94KROyD7dZaIQkygYABSyQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "fe24c8e3-892f-4e25-92d1-0e6e10a2fc0d",
+      "type": "cryptographic-asset",
+      "name": "kubernetes",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~projected/kube-api-access-tm9t5/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kubernetes",
+          "issuerName": "kubernetes",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2036-11-30T17:08:38Z",
+          "signatureAlgorithmRef": "65f762ca-bebb-4741-9b66-94171d9854be",
+          "subjectPublicKeyRef": "f2e2a8bf-6708-46f4-900b-100484503a4a",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "bafa43b0-72b8-4878-b3a8-58bf75239f12",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~secret/tls/..2026_12_03_17_09_10.4132492571/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "2fedbbae-309d-4ec7-be7d-4ec1e503901c",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~secret/tls/..2026_12_03_17_09_10.4132492571/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "8bc576fa-dc2d-43e4-965b-90a6540137df",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~secret/tls/..2026_12_03_17_09_10.4132492571/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "ddcdd638-a9e1-4898-92a1-f4e5b68d3663",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~secret/tls/..2026_12_03_17_09_10.4132492571/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "0229311e-dab3-48cc-9e38-f573230d50e9",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~secret/tls/..2026_12_03_17_09_10.4132492571/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "ddcdd638-a9e1-4898-92a1-f4e5b68d3663",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7ov4JRup0Evnvz36jJc78La3be4kTxUBYRZkbu6HMcUI6ytuxTCnzuy/oLuDT80li9JmmCXHTYzUZsTP8VQ8xoFMXFma2ii2gBWfN2CbFhsgtUZXZ8eELsgJbux5sCUud/FQnpGfDBX6j1VSfeK5jwhyJ/u13U7LVtntWgvh220Mi+TKqg5QQUrphwfizLsSrhrryNQJlfcscXofJKgmYKC+0B2Lc4O5hUsGsJaHc9cjyl60sCCX8UzxR4/2pJozHKhO/rU3hZWYR21LvF4Rs+KXvLRMp+5dilI86VBsrU3HbyxpY9/imyD7Z6a8KPflzE9P7EttLLP5LtZcfhr1gQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "5f1e6f31-099b-4f16-b430-f9cffda0c4cb",
+      "type": "cryptographic-asset",
+      "name": "backend",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~secret/tls/..2026_12_03_17_09_10.4132492571/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "backend",
+          "issuerName": "Lab Root CA 01 (RSA)",
+          "notValidBefore": "2026-11-30T19:11:57Z",
+          "notValidAfter": "2027-02-28T19:11:57Z",
+          "signatureAlgorithmRef": "8bc576fa-dc2d-43e4-965b-90a6540137df",
+          "subjectPublicKeyRef": "0229311e-dab3-48cc-9e38-f573230d50e9",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "0d511cfe-394a-43a9-a80d-49abfaa8f2b3",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~secret/tls/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "71810d3f-42fa-4fcb-90de-0b856baf0607",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~secret/tls/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "2d2aa74f-cafc-4eef-8285-807c01c252d8",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~secret/tls/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "6ef620b2-3588-41bd-bb25-4d81362a56d1",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~secret/tls/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "23130d86-5392-44ac-892a-a7333021ef0d",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~secret/tls/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "6ef620b2-3588-41bd-bb25-4d81362a56d1",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7ov4JRup0Evnvz36jJc78La3be4kTxUBYRZkbu6HMcUI6ytuxTCnzuy/oLuDT80li9JmmCXHTYzUZsTP8VQ8xoFMXFma2ii2gBWfN2CbFhsgtUZXZ8eELsgJbux5sCUud/FQnpGfDBX6j1VSfeK5jwhyJ/u13U7LVtntWgvh220Mi+TKqg5QQUrphwfizLsSrhrryNQJlfcscXofJKgmYKC+0B2Lc4O5hUsGsJaHc9cjyl60sCCX8UzxR4/2pJozHKhO/rU3hZWYR21LvF4Rs+KXvLRMp+5dilI86VBsrU3HbyxpY9/imyD7Z6a8KPflzE9P7EttLLP5LtZcfhr1gQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "e1df4ea6-464f-41af-af81-621b4e2fc56d",
+      "type": "cryptographic-asset",
+      "name": "backend",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~secret/tls/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "backend",
+          "issuerName": "Lab Root CA 01 (RSA)",
+          "notValidBefore": "2026-11-30T19:11:57Z",
+          "notValidAfter": "2027-02-28T19:11:57Z",
+          "signatureAlgorithmRef": "2d2aa74f-cafc-4eef-8285-807c01c252d8",
+          "subjectPublicKeyRef": "23130d86-5392-44ac-892a-a7333021ef0d",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "351f7f7f-0d17-46b1-b0f2-be5770c69c6d",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~configmap/trust/..2026_12_03_17_09_10.1800996119/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "9c735555-7669-4804-b5e4-753b95bba43a",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~configmap/trust/..2026_12_03_17_09_10.1800996119/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "6f08165b-4e41-4643-a748-b76e8da5bac7",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~configmap/trust/..2026_12_03_17_09_10.1800996119/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "007fae82-f5f0-4a74-b352-608bbe48863e",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~configmap/trust/..2026_12_03_17_09_10.1800996119/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "84c006a2-bc2d-4625-a1de-fad7f7d4c1b2",
+      "type": "cryptographic-asset",
+      "name": "RSA-4096",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~configmap/trust/..2026_12_03_17_09_10.1800996119/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "007fae82-f5f0-4a74-b352-608bbe48863e",
+          "value": "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAzLUVIMIs8aPkMPRDqLF6UDFmP4OOLWjTGzBtGjPasEIVoAM38pe6BzqIOTeNTMQSPQ/3ZRg/0y4Oz0xxyXRSq56epmihmRvAmGIMzTdJ91yUPL3YCHEIKA/qjmjYXfjbyGzlEnaBlNPrt6KtLtNZGpkGSh9Pfj2NPmkIQL0kO+AFr0YijxNPPk3cNPByjbKKS+F8Pui/59CTw+8vhf1UU20e32N9x7ta4VRwvP1aS6nfEVybDb9L0HTknVgmFJP4PUa5K2S4Y3gN0q38ZnQfYCVts+rKDRxOnS/SZtSfV95zJUQkyroaWjlLT4SfXnxdbZa+CvVEyWOUxk/5UXPwHLN7ujQJOr17u/F1B+39TF+Ku6Ij5syvnY8KTB4Xh1Me18GubXuSdXPiLIjEw2YIx8VaaSVS8SCZApn0kkzj6Tj4xjjrYaJGF6m/uFAMxch46AKjtz9HoRukwHZbmx5cWGNEKZ1Ixs2obzySIGydreO93+vEkbjK7ei+O34e9IsoTYPBMfeXwZAPEtIz5Z6IptVEw03LlpruLQqP3RdDVqhKdAgbm1LkhErGkdUvoMfgCEPgMyyVDryHn5YsUZBejxsmPTZnNXitwzkUfzwnkn/q/ilsi2UAvdISxmaTl10tpFJWsW/dJIeCTNftfpfcEpz5dI5d3iuWiefE4izCsK0CAwEAAQ==",
+          "size": 4096,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "1ba6a30d-9f4c-4099-abba-31a40161b680",
+      "type": "cryptographic-asset",
+      "name": "Lab Root CA 01 (RSA)",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~configmap/trust/..2026_12_03_17_09_10.1800996119/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "Lab Root CA 01 (RSA)",
+          "issuerName": "Lab Root CA 01 (RSA)",
+          "notValidBefore": "2026-11-30T19:11:57Z",
+          "notValidAfter": "2036-11-27T19:11:57Z",
+          "signatureAlgorithmRef": "6f08165b-4e41-4643-a748-b76e8da5bac7",
+          "subjectPublicKeyRef": "84c006a2-bc2d-4625-a1de-fad7f7d4c1b2",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "7b580fd8-a403-4962-810b-c7de0fc84f99",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~configmap/trust/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "fb2556d9-6150-4463-b16a-4d933bb09cc9",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~configmap/trust/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "1fa35c5e-83ef-44ee-a8ab-f1cf0d2a1035",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~configmap/trust/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "d1291214-ea5e-4b63-8615-eff95df0699f",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~configmap/trust/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "17c322b8-e800-46a9-8b05-000d4aef1f22",
+      "type": "cryptographic-asset",
+      "name": "RSA-4096",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~configmap/trust/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "d1291214-ea5e-4b63-8615-eff95df0699f",
+          "value": "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAzLUVIMIs8aPkMPRDqLF6UDFmP4OOLWjTGzBtGjPasEIVoAM38pe6BzqIOTeNTMQSPQ/3ZRg/0y4Oz0xxyXRSq56epmihmRvAmGIMzTdJ91yUPL3YCHEIKA/qjmjYXfjbyGzlEnaBlNPrt6KtLtNZGpkGSh9Pfj2NPmkIQL0kO+AFr0YijxNPPk3cNPByjbKKS+F8Pui/59CTw+8vhf1UU20e32N9x7ta4VRwvP1aS6nfEVybDb9L0HTknVgmFJP4PUa5K2S4Y3gN0q38ZnQfYCVts+rKDRxOnS/SZtSfV95zJUQkyroaWjlLT4SfXnxdbZa+CvVEyWOUxk/5UXPwHLN7ujQJOr17u/F1B+39TF+Ku6Ij5syvnY8KTB4Xh1Me18GubXuSdXPiLIjEw2YIx8VaaSVS8SCZApn0kkzj6Tj4xjjrYaJGF6m/uFAMxch46AKjtz9HoRukwHZbmx5cWGNEKZ1Ixs2obzySIGydreO93+vEkbjK7ei+O34e9IsoTYPBMfeXwZAPEtIz5Z6IptVEw03LlpruLQqP3RdDVqhKdAgbm1LkhErGkdUvoMfgCEPgMyyVDryHn5YsUZBejxsmPTZnNXitwzkUfzwnkn/q/ilsi2UAvdISxmaTl10tpFJWsW/dJIeCTNftfpfcEpz5dI5d3iuWiefE4izCsK0CAwEAAQ==",
+          "size": 4096,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "9d645c75-18bd-42dc-9a24-cf0e4ad6512f",
+      "type": "cryptographic-asset",
+      "name": "Lab Root CA 01 (RSA)",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~configmap/trust/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "Lab Root CA 01 (RSA)",
+          "issuerName": "Lab Root CA 01 (RSA)",
+          "notValidBefore": "2026-11-30T19:11:57Z",
+          "notValidAfter": "2036-11-27T19:11:57Z",
+          "signatureAlgorithmRef": "1fa35c5e-83ef-44ee-a8ab-f1cf0d2a1035",
+          "subjectPublicKeyRef": "17c322b8-e800-46a9-8b05-000d4aef1f22",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "df53a3d3-0555-42b0-9a5d-5ef527d66b39",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~projected/kube-api-access-wk95r/..2026_12_05_14_10_13.304633085/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "7eae3d8b-c806-4868-9be8-0430a092e0b6",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~projected/kube-api-access-wk95r/..2026_12_05_14_10_13.304633085/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "e4400184-8769-447c-8412-e4c547283e18",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~projected/kube-api-access-wk95r/..2026_12_05_14_10_13.304633085/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "7192f9cb-3f92-48b3-9292-15653b1d7a61",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~projected/kube-api-access-wk95r/..2026_12_05_14_10_13.304633085/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "740ae5e5-67d3-452c-8e2e-5a8dbf7fed75",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~projected/kube-api-access-wk95r/..2026_12_05_14_10_13.304633085/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "7192f9cb-3f92-48b3-9292-15653b1d7a61",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm0e7Pv/5A7R/BEOZaj3J60fbyJSRwUFRQKW2s6TQNCBu8gh0pxSINxHPhdL4Wf5qJBdH/Eq6QZRSsS7vEpsQXxciw+F8KeIfO+49usazB2yh8Slp5wgaa6rxS+C9PnXhPjzbiPUrm0Pk7mdAaw4WbJWvDvBZm/JEloGNABKZrzxjzCjeSpGaehGln3z2JtGNxWJnotXObx6bI84XYjyTYDHPTc8u/ouN3PidEZHSWqPfyysFDcQysSjM4wTNX7XJ/5vsgcE+Xn8bXyxqv2XKIPmpI7zn92BKj8NwTn2iQYDq0YtEIEglwQgBFG9Eeusl94KROyD7dZaIQkygYABSyQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "ecc4c0b1-64c5-4e1b-9505-98731ade62f8",
+      "type": "cryptographic-asset",
+      "name": "kubernetes",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~projected/kube-api-access-wk95r/..2026_12_05_14_10_13.304633085/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kubernetes",
+          "issuerName": "kubernetes",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2036-11-30T17:08:38Z",
+          "signatureAlgorithmRef": "e4400184-8769-447c-8412-e4c547283e18",
+          "subjectPublicKeyRef": "740ae5e5-67d3-452c-8e2e-5a8dbf7fed75",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "3152c161-058f-4a71-8f40-4b2629509848",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~projected/kube-api-access-wk95r/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "3290aa59-cab9-4334-8854-37d2703ee438",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~projected/kube-api-access-wk95r/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "b648711c-5782-425b-bea7-bf8b5570038b",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~projected/kube-api-access-wk95r/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "024183f7-6af8-4772-813d-2f69c3b27421",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~projected/kube-api-access-wk95r/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "389acfc6-2a9e-4c20-aa0e-f5ba728310a2",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~projected/kube-api-access-wk95r/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "024183f7-6af8-4772-813d-2f69c3b27421",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm0e7Pv/5A7R/BEOZaj3J60fbyJSRwUFRQKW2s6TQNCBu8gh0pxSINxHPhdL4Wf5qJBdH/Eq6QZRSsS7vEpsQXxciw+F8KeIfO+49usazB2yh8Slp5wgaa6rxS+C9PnXhPjzbiPUrm0Pk7mdAaw4WbJWvDvBZm/JEloGNABKZrzxjzCjeSpGaehGln3z2JtGNxWJnotXObx6bI84XYjyTYDHPTc8u/ouN3PidEZHSWqPfyysFDcQysSjM4wTNX7XJ/5vsgcE+Xn8bXyxqv2XKIPmpI7zn92BKj8NwTn2iQYDq0YtEIEglwQgBFG9Eeusl94KROyD7dZaIQkygYABSyQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "d380041b-8716-4d90-a432-84457ec3d954",
+      "type": "cryptographic-asset",
+      "name": "kubernetes",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~projected/kube-api-access-wk95r/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kubernetes",
+          "issuerName": "kubernetes",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2036-11-30T17:08:38Z",
+          "signatureAlgorithmRef": "b648711c-5782-425b-bea7-bf8b5570038b",
+          "subjectPublicKeyRef": "389acfc6-2a9e-4c20-aa0e-f5ba728310a2",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "c723a2b5-0d45-450d-b6de-e67ff528c282",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~secret/tls/..2026_12_03_17_09_09.3940847948/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "776b2373-0096-4c88-aa95-caf2d122e020",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~secret/tls/..2026_12_03_17_09_09.3940847948/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "1a1c61fe-e424-492a-9bc9-f22fcddfb76c",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~secret/tls/..2026_12_03_17_09_09.3940847948/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "4646eabb-1ae5-4dfc-9c5d-8a7a1a4d21a3",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~secret/tls/..2026_12_03_17_09_09.3940847948/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "688f9968-d2d9-420b-9b32-060da69915c4",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~secret/tls/..2026_12_03_17_09_09.3940847948/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "4646eabb-1ae5-4dfc-9c5d-8a7a1a4d21a3",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtdwZ54xV+Qsg0vXpiA1cuAAYJ+rVCQSpyf06JF47tDWR0eACeK6WpsOOqkkTzU8aFje1RT2ldSBAlQeeWr1X1g0fOH33gdQ8LBwftQhZB7UlEFjVAeRKF32Uktjak20qKmtzCLXwbJIDDZm2BGObx2g29P8Yn1jPV1EXOsWcOeCeq33wn/5uvpRTXZWTWzxMbYV71P93e2+H2yY7V2G9yVA/ExYtNGWLF9W8I7l9PsVwky4ozRjyNG01T4iXE5goBbvWN/adeFRjCMiR04izErLs5HIfgOZP24ZyLLr5XZVWLsQJEWv7r1C1Sm45dLmvkoZenF1xCbi2tmcM7hM/gQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "82d5c00f-4134-4b0a-b83a-6fa3b31109cf",
+      "type": "cryptographic-asset",
+      "name": "frontend",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~secret/tls/..2026_12_03_17_09_09.3940847948/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "frontend",
+          "issuerName": "Lab Root CA 01 (RSA)",
+          "notValidBefore": "2026-11-30T19:11:57Z",
+          "notValidAfter": "2027-02-28T19:11:57Z",
+          "signatureAlgorithmRef": "1a1c61fe-e424-492a-9bc9-f22fcddfb76c",
+          "subjectPublicKeyRef": "688f9968-d2d9-420b-9b32-060da69915c4",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "d94769f6-634e-4195-94b4-45530e676294",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~secret/tls/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "0f53d4af-1a47-430c-adf6-1586758a1253",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~secret/tls/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "5c18a0dd-cffa-48b7-8601-a4d6444a45cf",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~secret/tls/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "fee0b7d3-dda0-47b0-b9eb-35d138b5d9eb",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~secret/tls/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "fc8f41f1-d6bd-4735-8d33-9c4ff569e56b",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~secret/tls/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "fee0b7d3-dda0-47b0-b9eb-35d138b5d9eb",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtdwZ54xV+Qsg0vXpiA1cuAAYJ+rVCQSpyf06JF47tDWR0eACeK6WpsOOqkkTzU8aFje1RT2ldSBAlQeeWr1X1g0fOH33gdQ8LBwftQhZB7UlEFjVAeRKF32Uktjak20qKmtzCLXwbJIDDZm2BGObx2g29P8Yn1jPV1EXOsWcOeCeq33wn/5uvpRTXZWTWzxMbYV71P93e2+H2yY7V2G9yVA/ExYtNGWLF9W8I7l9PsVwky4ozRjyNG01T4iXE5goBbvWN/adeFRjCMiR04izErLs5HIfgOZP24ZyLLr5XZVWLsQJEWv7r1C1Sm45dLmvkoZenF1xCbi2tmcM7hM/gQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "32a59d3e-6419-45c7-8113-368532605c98",
+      "type": "cryptographic-asset",
+      "name": "frontend",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~secret/tls/tls.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "frontend",
+          "issuerName": "Lab Root CA 01 (RSA)",
+          "notValidBefore": "2026-11-30T19:11:57Z",
+          "notValidAfter": "2027-02-28T19:11:57Z",
+          "signatureAlgorithmRef": "5c18a0dd-cffa-48b7-8601-a4d6444a45cf",
+          "subjectPublicKeyRef": "fc8f41f1-d6bd-4735-8d33-9c4ff569e56b",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "23a744b0-b2e6-4c70-b623-0264284a752b",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/7342f389-6cf4-4981-96b0-b61052f6d99e/volumes/kubernetes.io~projected/kube-api-access-kd98h/..2026_12_05_14_09_17.2311489033/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "c54bf5c3-0a11-4615-908e-04d91b659d1e",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/7342f389-6cf4-4981-96b0-b61052f6d99e/volumes/kubernetes.io~projected/kube-api-access-kd98h/..2026_12_05_14_09_17.2311489033/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "7f8ae43f-5049-4d24-8ae7-27a681aa80dc",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/7342f389-6cf4-4981-96b0-b61052f6d99e/volumes/kubernetes.io~projected/kube-api-access-kd98h/..2026_12_05_14_09_17.2311489033/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "c4fbc0b7-d512-47fe-a408-e0205bbb5188",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/7342f389-6cf4-4981-96b0-b61052f6d99e/volumes/kubernetes.io~projected/kube-api-access-kd98h/..2026_12_05_14_09_17.2311489033/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "e67dc46c-e666-478b-8d86-b114db5a9810",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/7342f389-6cf4-4981-96b0-b61052f6d99e/volumes/kubernetes.io~projected/kube-api-access-kd98h/..2026_12_05_14_09_17.2311489033/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "c4fbc0b7-d512-47fe-a408-e0205bbb5188",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm0e7Pv/5A7R/BEOZaj3J60fbyJSRwUFRQKW2s6TQNCBu8gh0pxSINxHPhdL4Wf5qJBdH/Eq6QZRSsS7vEpsQXxciw+F8KeIfO+49usazB2yh8Slp5wgaa6rxS+C9PnXhPjzbiPUrm0Pk7mdAaw4WbJWvDvBZm/JEloGNABKZrzxjzCjeSpGaehGln3z2JtGNxWJnotXObx6bI84XYjyTYDHPTc8u/ouN3PidEZHSWqPfyysFDcQysSjM4wTNX7XJ/5vsgcE+Xn8bXyxqv2XKIPmpI7zn92BKj8NwTn2iQYDq0YtEIEglwQgBFG9Eeusl94KROyD7dZaIQkygYABSyQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "0cdccb76-2c2d-44ae-87fe-11ac6b59b630",
+      "type": "cryptographic-asset",
+      "name": "kubernetes",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/7342f389-6cf4-4981-96b0-b61052f6d99e/volumes/kubernetes.io~projected/kube-api-access-kd98h/..2026_12_05_14_09_17.2311489033/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kubernetes",
+          "issuerName": "kubernetes",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2036-11-30T17:08:38Z",
+          "signatureAlgorithmRef": "7f8ae43f-5049-4d24-8ae7-27a681aa80dc",
+          "subjectPublicKeyRef": "e67dc46c-e666-478b-8d86-b114db5a9810",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "13da4612-e38e-49df-9850-c654a7eb59dd",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/7342f389-6cf4-4981-96b0-b61052f6d99e/volumes/kubernetes.io~projected/kube-api-access-kd98h/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "a126024d-12ae-4c45-adf9-c92c1c9d0dc1",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/7342f389-6cf4-4981-96b0-b61052f6d99e/volumes/kubernetes.io~projected/kube-api-access-kd98h/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "d6dc22c9-4731-40c4-8b75-05fc92d184b3",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/7342f389-6cf4-4981-96b0-b61052f6d99e/volumes/kubernetes.io~projected/kube-api-access-kd98h/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "543344f9-c463-47c2-8473-e1c440ad76bb",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/7342f389-6cf4-4981-96b0-b61052f6d99e/volumes/kubernetes.io~projected/kube-api-access-kd98h/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "fe9fc814-1528-48bf-bb95-6a074f3d7d49",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/7342f389-6cf4-4981-96b0-b61052f6d99e/volumes/kubernetes.io~projected/kube-api-access-kd98h/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "543344f9-c463-47c2-8473-e1c440ad76bb",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm0e7Pv/5A7R/BEOZaj3J60fbyJSRwUFRQKW2s6TQNCBu8gh0pxSINxHPhdL4Wf5qJBdH/Eq6QZRSsS7vEpsQXxciw+F8KeIfO+49usazB2yh8Slp5wgaa6rxS+C9PnXhPjzbiPUrm0Pk7mdAaw4WbJWvDvBZm/JEloGNABKZrzxjzCjeSpGaehGln3z2JtGNxWJnotXObx6bI84XYjyTYDHPTc8u/ouN3PidEZHSWqPfyysFDcQysSjM4wTNX7XJ/5vsgcE+Xn8bXyxqv2XKIPmpI7zn92BKj8NwTn2iQYDq0YtEIEglwQgBFG9Eeusl94KROyD7dZaIQkygYABSyQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "9cc288d7-bf40-4d7f-be5b-781721f48225",
+      "type": "cryptographic-asset",
+      "name": "kubernetes",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/7342f389-6cf4-4981-96b0-b61052f6d99e/volumes/kubernetes.io~projected/kube-api-access-kd98h/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kubernetes",
+          "issuerName": "kubernetes",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2036-11-30T17:08:38Z",
+          "signatureAlgorithmRef": "d6dc22c9-4731-40c4-8b75-05fc92d184b3",
+          "subjectPublicKeyRef": "fe9fc814-1528-48bf-bb95-6a074f3d7d49",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "980c4886-510e-46a9-b0ca-fb6c72007042",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/8a74b543-b780-480b-a05e-857b55f4868a/volumes/kubernetes.io~projected/kube-api-access-zc9zd/..2026_12_05_14_09_49.3037414130/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "a0e51707-3ed3-4205-bdc3-8f7b77ff7439",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/8a74b543-b780-480b-a05e-857b55f4868a/volumes/kubernetes.io~projected/kube-api-access-zc9zd/..2026_12_05_14_09_49.3037414130/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "f945e911-afa6-42e0-9cf4-cdd0d1aec566",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/8a74b543-b780-480b-a05e-857b55f4868a/volumes/kubernetes.io~projected/kube-api-access-zc9zd/..2026_12_05_14_09_49.3037414130/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "f7a544dc-7830-4600-9812-fb1808210473",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/8a74b543-b780-480b-a05e-857b55f4868a/volumes/kubernetes.io~projected/kube-api-access-zc9zd/..2026_12_05_14_09_49.3037414130/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "11766720-fbae-4fdf-bb2a-757df9458520",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/8a74b543-b780-480b-a05e-857b55f4868a/volumes/kubernetes.io~projected/kube-api-access-zc9zd/..2026_12_05_14_09_49.3037414130/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "f7a544dc-7830-4600-9812-fb1808210473",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm0e7Pv/5A7R/BEOZaj3J60fbyJSRwUFRQKW2s6TQNCBu8gh0pxSINxHPhdL4Wf5qJBdH/Eq6QZRSsS7vEpsQXxciw+F8KeIfO+49usazB2yh8Slp5wgaa6rxS+C9PnXhPjzbiPUrm0Pk7mdAaw4WbJWvDvBZm/JEloGNABKZrzxjzCjeSpGaehGln3z2JtGNxWJnotXObx6bI84XYjyTYDHPTc8u/ouN3PidEZHSWqPfyysFDcQysSjM4wTNX7XJ/5vsgcE+Xn8bXyxqv2XKIPmpI7zn92BKj8NwTn2iQYDq0YtEIEglwQgBFG9Eeusl94KROyD7dZaIQkygYABSyQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "cb7ea8da-9d96-4c9f-89a7-f1e9fe6a0a2d",
+      "type": "cryptographic-asset",
+      "name": "kubernetes",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/8a74b543-b780-480b-a05e-857b55f4868a/volumes/kubernetes.io~projected/kube-api-access-zc9zd/..2026_12_05_14_09_49.3037414130/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kubernetes",
+          "issuerName": "kubernetes",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2036-11-30T17:08:38Z",
+          "signatureAlgorithmRef": "f945e911-afa6-42e0-9cf4-cdd0d1aec566",
+          "subjectPublicKeyRef": "11766720-fbae-4fdf-bb2a-757df9458520",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "75fa684f-c4de-4bf1-8ba9-73138240ca60",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/8a74b543-b780-480b-a05e-857b55f4868a/volumes/kubernetes.io~projected/kube-api-access-zc9zd/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "9da5c699-957a-4a07-b799-f1b798df4e9c",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/8a74b543-b780-480b-a05e-857b55f4868a/volumes/kubernetes.io~projected/kube-api-access-zc9zd/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "fe51e16d-f9e6-4c7d-b236-eeb3f0e59e3a",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/8a74b543-b780-480b-a05e-857b55f4868a/volumes/kubernetes.io~projected/kube-api-access-zc9zd/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "abe7c09c-a9e3-4830-9063-65991ae6d064",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/8a74b543-b780-480b-a05e-857b55f4868a/volumes/kubernetes.io~projected/kube-api-access-zc9zd/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "a95229b1-cf5b-44bf-a5b0-77a0eac66349",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/8a74b543-b780-480b-a05e-857b55f4868a/volumes/kubernetes.io~projected/kube-api-access-zc9zd/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "abe7c09c-a9e3-4830-9063-65991ae6d064",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm0e7Pv/5A7R/BEOZaj3J60fbyJSRwUFRQKW2s6TQNCBu8gh0pxSINxHPhdL4Wf5qJBdH/Eq6QZRSsS7vEpsQXxciw+F8KeIfO+49usazB2yh8Slp5wgaa6rxS+C9PnXhPjzbiPUrm0Pk7mdAaw4WbJWvDvBZm/JEloGNABKZrzxjzCjeSpGaehGln3z2JtGNxWJnotXObx6bI84XYjyTYDHPTc8u/ouN3PidEZHSWqPfyysFDcQysSjM4wTNX7XJ/5vsgcE+Xn8bXyxqv2XKIPmpI7zn92BKj8NwTn2iQYDq0YtEIEglwQgBFG9Eeusl94KROyD7dZaIQkygYABSyQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "012519bb-1913-46b2-ae17-073c869f72c5",
+      "type": "cryptographic-asset",
+      "name": "kubernetes",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/8a74b543-b780-480b-a05e-857b55f4868a/volumes/kubernetes.io~projected/kube-api-access-zc9zd/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kubernetes",
+          "issuerName": "kubernetes",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2036-11-30T17:08:38Z",
+          "signatureAlgorithmRef": "fe51e16d-f9e6-4c7d-b236-eeb3f0e59e3a",
+          "subjectPublicKeyRef": "a95229b1-cf5b-44bf-a5b0-77a0eac66349",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "cbc84a8a-ba0c-49b3-b7f8-5a6b75a36fc3",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/a65e9c73-daab-450b-9aed-5a437e48b656/volumes/kubernetes.io~projected/kube-api-access-xnmnp/..2026_12_05_14_08_35.2196936253/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "0e80b6b6-fe63-44f1-a222-fe2bebe4f4dc",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/a65e9c73-daab-450b-9aed-5a437e48b656/volumes/kubernetes.io~projected/kube-api-access-xnmnp/..2026_12_05_14_08_35.2196936253/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "eaf75e99-ce65-4f45-a57b-5ba4a3828cfd",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/a65e9c73-daab-450b-9aed-5a437e48b656/volumes/kubernetes.io~projected/kube-api-access-xnmnp/..2026_12_05_14_08_35.2196936253/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "e5d20d31-bb23-4b9b-ba0b-b5f151f59c8f",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/a65e9c73-daab-450b-9aed-5a437e48b656/volumes/kubernetes.io~projected/kube-api-access-xnmnp/..2026_12_05_14_08_35.2196936253/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "dab7dbde-dc22-4027-b97e-c5bb4cb597d2",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/a65e9c73-daab-450b-9aed-5a437e48b656/volumes/kubernetes.io~projected/kube-api-access-xnmnp/..2026_12_05_14_08_35.2196936253/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "e5d20d31-bb23-4b9b-ba0b-b5f151f59c8f",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm0e7Pv/5A7R/BEOZaj3J60fbyJSRwUFRQKW2s6TQNCBu8gh0pxSINxHPhdL4Wf5qJBdH/Eq6QZRSsS7vEpsQXxciw+F8KeIfO+49usazB2yh8Slp5wgaa6rxS+C9PnXhPjzbiPUrm0Pk7mdAaw4WbJWvDvBZm/JEloGNABKZrzxjzCjeSpGaehGln3z2JtGNxWJnotXObx6bI84XYjyTYDHPTc8u/ouN3PidEZHSWqPfyysFDcQysSjM4wTNX7XJ/5vsgcE+Xn8bXyxqv2XKIPmpI7zn92BKj8NwTn2iQYDq0YtEIEglwQgBFG9Eeusl94KROyD7dZaIQkygYABSyQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "48320e4b-9d52-4a91-a702-ea90d9d6ee61",
+      "type": "cryptographic-asset",
+      "name": "kubernetes",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/a65e9c73-daab-450b-9aed-5a437e48b656/volumes/kubernetes.io~projected/kube-api-access-xnmnp/..2026_12_05_14_08_35.2196936253/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kubernetes",
+          "issuerName": "kubernetes",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2036-11-30T17:08:38Z",
+          "signatureAlgorithmRef": "eaf75e99-ce65-4f45-a57b-5ba4a3828cfd",
+          "subjectPublicKeyRef": "dab7dbde-dc22-4027-b97e-c5bb4cb597d2",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "e0a5a9ad-ebe4-4c95-98d4-1094d281d025",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/a65e9c73-daab-450b-9aed-5a437e48b656/volumes/kubernetes.io~projected/kube-api-access-xnmnp/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "0223a225-80a3-4fe6-89d0-8a12d2b2e609",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/a65e9c73-daab-450b-9aed-5a437e48b656/volumes/kubernetes.io~projected/kube-api-access-xnmnp/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "caa2cc73-4330-4c7a-8983-9c2fed4a22bc",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/a65e9c73-daab-450b-9aed-5a437e48b656/volumes/kubernetes.io~projected/kube-api-access-xnmnp/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "d7baf9d3-15f8-48c7-a7ea-fe3c241d5e7a",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/a65e9c73-daab-450b-9aed-5a437e48b656/volumes/kubernetes.io~projected/kube-api-access-xnmnp/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "e2729366-bf55-439c-ac1a-8c28709c17da",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/a65e9c73-daab-450b-9aed-5a437e48b656/volumes/kubernetes.io~projected/kube-api-access-xnmnp/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "d7baf9d3-15f8-48c7-a7ea-fe3c241d5e7a",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm0e7Pv/5A7R/BEOZaj3J60fbyJSRwUFRQKW2s6TQNCBu8gh0pxSINxHPhdL4Wf5qJBdH/Eq6QZRSsS7vEpsQXxciw+F8KeIfO+49usazB2yh8Slp5wgaa6rxS+C9PnXhPjzbiPUrm0Pk7mdAaw4WbJWvDvBZm/JEloGNABKZrzxjzCjeSpGaehGln3z2JtGNxWJnotXObx6bI84XYjyTYDHPTc8u/ouN3PidEZHSWqPfyysFDcQysSjM4wTNX7XJ/5vsgcE+Xn8bXyxqv2XKIPmpI7zn92BKj8NwTn2iQYDq0YtEIEglwQgBFG9Eeusl94KROyD7dZaIQkygYABSyQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "302d0258-9fd0-4831-bae9-5520e86e7876",
+      "type": "cryptographic-asset",
+      "name": "kubernetes",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/a65e9c73-daab-450b-9aed-5a437e48b656/volumes/kubernetes.io~projected/kube-api-access-xnmnp/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kubernetes",
+          "issuerName": "kubernetes",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2036-11-30T17:08:38Z",
+          "signatureAlgorithmRef": "caa2cc73-4330-4c7a-8983-9c2fed4a22bc",
+          "subjectPublicKeyRef": "e2729366-bf55-439c-ac1a-8c28709c17da",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "82dd5a09-9dfd-4204-8161-00d508b37dd5",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/ae5eab13-08a5-424d-b2b9-dce22f633f53/volumes/kubernetes.io~projected/kube-api-access-l46xn/..2026_12_05_14_09_17.810882408/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "43c7edd8-a537-4699-a49c-31a98aeecb0c",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/ae5eab13-08a5-424d-b2b9-dce22f633f53/volumes/kubernetes.io~projected/kube-api-access-l46xn/..2026_12_05_14_09_17.810882408/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "dfa16669-30ef-45ec-9b48-6e69957f962c",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/ae5eab13-08a5-424d-b2b9-dce22f633f53/volumes/kubernetes.io~projected/kube-api-access-l46xn/..2026_12_05_14_09_17.810882408/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "3f0f8087-27c0-430d-b2e8-eef4b3777673",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/ae5eab13-08a5-424d-b2b9-dce22f633f53/volumes/kubernetes.io~projected/kube-api-access-l46xn/..2026_12_05_14_09_17.810882408/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "a9ba99de-5f93-4486-a05b-df3d4bb429c7",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/ae5eab13-08a5-424d-b2b9-dce22f633f53/volumes/kubernetes.io~projected/kube-api-access-l46xn/..2026_12_05_14_09_17.810882408/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "3f0f8087-27c0-430d-b2e8-eef4b3777673",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm0e7Pv/5A7R/BEOZaj3J60fbyJSRwUFRQKW2s6TQNCBu8gh0pxSINxHPhdL4Wf5qJBdH/Eq6QZRSsS7vEpsQXxciw+F8KeIfO+49usazB2yh8Slp5wgaa6rxS+C9PnXhPjzbiPUrm0Pk7mdAaw4WbJWvDvBZm/JEloGNABKZrzxjzCjeSpGaehGln3z2JtGNxWJnotXObx6bI84XYjyTYDHPTc8u/ouN3PidEZHSWqPfyysFDcQysSjM4wTNX7XJ/5vsgcE+Xn8bXyxqv2XKIPmpI7zn92BKj8NwTn2iQYDq0YtEIEglwQgBFG9Eeusl94KROyD7dZaIQkygYABSyQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "daffda39-3b22-46c9-bb63-7a37b78625de",
+      "type": "cryptographic-asset",
+      "name": "kubernetes",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/ae5eab13-08a5-424d-b2b9-dce22f633f53/volumes/kubernetes.io~projected/kube-api-access-l46xn/..2026_12_05_14_09_17.810882408/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kubernetes",
+          "issuerName": "kubernetes",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2036-11-30T17:08:38Z",
+          "signatureAlgorithmRef": "dfa16669-30ef-45ec-9b48-6e69957f962c",
+          "subjectPublicKeyRef": "a9ba99de-5f93-4486-a05b-df3d4bb429c7",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "d0fbc3a5-b86f-413b-823c-0637f312fedc",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/ae5eab13-08a5-424d-b2b9-dce22f633f53/volumes/kubernetes.io~projected/kube-api-access-l46xn/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "03be7088-f75e-44b4-a92b-64df41103234",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/ae5eab13-08a5-424d-b2b9-dce22f633f53/volumes/kubernetes.io~projected/kube-api-access-l46xn/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "0a2ea772-ddb5-4d27-b8a4-ccbc551643c2",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/ae5eab13-08a5-424d-b2b9-dce22f633f53/volumes/kubernetes.io~projected/kube-api-access-l46xn/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "b8db97e0-df2a-47c1-907d-544d9143289a",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/ae5eab13-08a5-424d-b2b9-dce22f633f53/volumes/kubernetes.io~projected/kube-api-access-l46xn/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "0caeff76-219e-4f0a-a8f8-85c11379868b",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/ae5eab13-08a5-424d-b2b9-dce22f633f53/volumes/kubernetes.io~projected/kube-api-access-l46xn/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "b8db97e0-df2a-47c1-907d-544d9143289a",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm0e7Pv/5A7R/BEOZaj3J60fbyJSRwUFRQKW2s6TQNCBu8gh0pxSINxHPhdL4Wf5qJBdH/Eq6QZRSsS7vEpsQXxciw+F8KeIfO+49usazB2yh8Slp5wgaa6rxS+C9PnXhPjzbiPUrm0Pk7mdAaw4WbJWvDvBZm/JEloGNABKZrzxjzCjeSpGaehGln3z2JtGNxWJnotXObx6bI84XYjyTYDHPTc8u/ouN3PidEZHSWqPfyysFDcQysSjM4wTNX7XJ/5vsgcE+Xn8bXyxqv2XKIPmpI7zn92BKj8NwTn2iQYDq0YtEIEglwQgBFG9Eeusl94KROyD7dZaIQkygYABSyQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "474158e1-853d-4c08-aa5b-5a5461102172",
+      "type": "cryptographic-asset",
+      "name": "kubernetes",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/ae5eab13-08a5-424d-b2b9-dce22f633f53/volumes/kubernetes.io~projected/kube-api-access-l46xn/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kubernetes",
+          "issuerName": "kubernetes",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2036-11-30T17:08:38Z",
+          "signatureAlgorithmRef": "0a2ea772-ddb5-4d27-b8a4-ccbc551643c2",
+          "subjectPublicKeyRef": "0caeff76-219e-4f0a-a8f8-85c11379868b",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "a07c44e7-6ae8-4ab0-a3fe-d60998e0e9bf",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/d968922c-37d3-4af9-8732-8b5356c0432b/volumes/kubernetes.io~projected/kube-api-access-qtr8k/..2026_12_05_14_09_15.1738097638/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "644bde0a-e531-4bcf-ac1c-0796f5ea93c0",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/d968922c-37d3-4af9-8732-8b5356c0432b/volumes/kubernetes.io~projected/kube-api-access-qtr8k/..2026_12_05_14_09_15.1738097638/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "d7f9ce26-f904-46ae-b232-8c0c744d412b",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/d968922c-37d3-4af9-8732-8b5356c0432b/volumes/kubernetes.io~projected/kube-api-access-qtr8k/..2026_12_05_14_09_15.1738097638/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "c7c1fafd-7bc4-4494-a4ad-9aad10edc0c9",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/d968922c-37d3-4af9-8732-8b5356c0432b/volumes/kubernetes.io~projected/kube-api-access-qtr8k/..2026_12_05_14_09_15.1738097638/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "ec410c71-49da-4385-bdfc-bd1cae46e381",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/d968922c-37d3-4af9-8732-8b5356c0432b/volumes/kubernetes.io~projected/kube-api-access-qtr8k/..2026_12_05_14_09_15.1738097638/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "c7c1fafd-7bc4-4494-a4ad-9aad10edc0c9",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm0e7Pv/5A7R/BEOZaj3J60fbyJSRwUFRQKW2s6TQNCBu8gh0pxSINxHPhdL4Wf5qJBdH/Eq6QZRSsS7vEpsQXxciw+F8KeIfO+49usazB2yh8Slp5wgaa6rxS+C9PnXhPjzbiPUrm0Pk7mdAaw4WbJWvDvBZm/JEloGNABKZrzxjzCjeSpGaehGln3z2JtGNxWJnotXObx6bI84XYjyTYDHPTc8u/ouN3PidEZHSWqPfyysFDcQysSjM4wTNX7XJ/5vsgcE+Xn8bXyxqv2XKIPmpI7zn92BKj8NwTn2iQYDq0YtEIEglwQgBFG9Eeusl94KROyD7dZaIQkygYABSyQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "e580a93d-0e96-4811-a509-920d11afa35c",
+      "type": "cryptographic-asset",
+      "name": "kubernetes",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/d968922c-37d3-4af9-8732-8b5356c0432b/volumes/kubernetes.io~projected/kube-api-access-qtr8k/..2026_12_05_14_09_15.1738097638/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kubernetes",
+          "issuerName": "kubernetes",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2036-11-30T17:08:38Z",
+          "signatureAlgorithmRef": "d7f9ce26-f904-46ae-b232-8c0c744d412b",
+          "subjectPublicKeyRef": "ec410c71-49da-4385-bdfc-bd1cae46e381",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "7af05b39-1d4a-4f2a-a14e-afaacbcaf74e",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/d968922c-37d3-4af9-8732-8b5356c0432b/volumes/kubernetes.io~projected/kube-api-access-qtr8k/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "d492c83f-2bc0-46fb-a5a7-6d6ce02fa7ce",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/d968922c-37d3-4af9-8732-8b5356c0432b/volumes/kubernetes.io~projected/kube-api-access-qtr8k/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "03fe4b9a-76f9-4b12-af51-ab1d388a7430",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/d968922c-37d3-4af9-8732-8b5356c0432b/volumes/kubernetes.io~projected/kube-api-access-qtr8k/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "15e1f00c-c79a-451b-a9ad-8ff7574ad1a6",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/d968922c-37d3-4af9-8732-8b5356c0432b/volumes/kubernetes.io~projected/kube-api-access-qtr8k/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "62ebddf3-8633-4cd8-bc13-d328a6cc59f0",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/d968922c-37d3-4af9-8732-8b5356c0432b/volumes/kubernetes.io~projected/kube-api-access-qtr8k/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "15e1f00c-c79a-451b-a9ad-8ff7574ad1a6",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm0e7Pv/5A7R/BEOZaj3J60fbyJSRwUFRQKW2s6TQNCBu8gh0pxSINxHPhdL4Wf5qJBdH/Eq6QZRSsS7vEpsQXxciw+F8KeIfO+49usazB2yh8Slp5wgaa6rxS+C9PnXhPjzbiPUrm0Pk7mdAaw4WbJWvDvBZm/JEloGNABKZrzxjzCjeSpGaehGln3z2JtGNxWJnotXObx6bI84XYjyTYDHPTc8u/ouN3PidEZHSWqPfyysFDcQysSjM4wTNX7XJ/5vsgcE+Xn8bXyxqv2XKIPmpI7zn92BKj8NwTn2iQYDq0YtEIEglwQgBFG9Eeusl94KROyD7dZaIQkygYABSyQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "235ab212-11cf-488c-9dd6-05336249d3ab",
+      "type": "cryptographic-asset",
+      "name": "kubernetes",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/d968922c-37d3-4af9-8732-8b5356c0432b/volumes/kubernetes.io~projected/kube-api-access-qtr8k/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kubernetes",
+          "issuerName": "kubernetes",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2036-11-30T17:08:38Z",
+          "signatureAlgorithmRef": "03fe4b9a-76f9-4b12-af51-ab1d388a7430",
+          "subjectPublicKeyRef": "62ebddf3-8633-4cd8-bc13-d328a6cc59f0",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "f3257ce9-6cc7-4f01-be54-06187e6ac8ae",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet-client-2026-12-03-17-08-38.pem",
+            "line": 20
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "618341dc-ea2c-4762-8448-e2d935789c8f",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet-client-2026-12-03-17-08-38.pem",
+            "line": 20
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAssw7YXXzdWiN9DidTtFfycA08hyWrEZWqQe4IJgkpi1/GpK8CVdJ8vwXbR13lOxCKSPfCqMzO981pKicHiLVQt17AItphlT4J0CCK01UFn5skKbtpRLVIfdRI+RSTu3vPD+K5/K+FSiYk0fpuHQbMrY0REjtQ58iRxN4m4kFUS8oYIoVwsggazCtk7695vlYLYUf3p5G/pdsd1Vy0Hlxb5xkqjfAzkLJuFABgcBcqNVx/s/a1tCPsOmYSZFUi5xBCUMwxfmsaQgO1fhWMgtd54w0uLSyuWv/09OKLzL4+xfz+DJoDJr7TYY0rfT1aKAuKyrGRHfDv1WcguduFfba6QIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "12719862-8782-45ed-a6b6-0e92caee1211",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet-client-current.pem",
+            "line": 20
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "ac2bb131-3e27-4b75-959b-cfc91080b4f5",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet-client-current.pem",
+            "line": 20
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAssw7YXXzdWiN9DidTtFfycA08hyWrEZWqQe4IJgkpi1/GpK8CVdJ8vwXbR13lOxCKSPfCqMzO981pKicHiLVQt17AItphlT4J0CCK01UFn5skKbtpRLVIfdRI+RSTu3vPD+K5/K+FSiYk0fpuHQbMrY0REjtQ58iRxN4m4kFUS8oYIoVwsggazCtk7695vlYLYUf3p5G/pdsd1Vy0Hlxb5xkqjfAzkLJuFABgcBcqNVx/s/a1tCPsOmYSZFUi5xBCUMwxfmsaQgO1fhWMgtd54w0uLSyuWv/09OKLzL4+xfz+DJoDJr7TYY0rfT1aKAuKyrGRHfDv1WcguduFfba6QIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "80e801eb-1c08-42af-b018-7f55114d6351",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "3e250e21-236e-49a9-a2f7-6ae870e9ec6f",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/kubelet.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvQWavBEJN21O66m8xlT3TuN3/JfKJ8o8Ev87GJXMA5lEMH5aW43XommfX3wb0IL9AmaYlSbrhpcluzmXWFQtf8VsDedHrP+IiNnKx22CQgcNmdKzFcnX0SVVynZtvL/JfkM/3L2i8OHSoMmSP6Iovzv4bIsbcw9P1ESNQeKNp3hMGNw9+hj28tEeympiyO6MFsvFT26OicYWmWfh1yYBjbiTWtbB735NXmABBUjJDOGGH6bs0VQZA+9IPcf6eJA5Ew7+H7TzzlBwekVh+li3cJUKsVBZR4aeXFnwpvqRErp9kKv5bJRY0lwkvIAV1g5sd9s9iKTkLmZs5/JV9WadrQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "jwt",
+      "description": "Uncovered a JSON Web Token, which may lead to unauthorized access to web applications and sensitive user data.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~projected/kube-api-access-tm9t5/..2026_12_05_14_08_26.2558838783/token",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "token"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "jwt",
+      "description": "Uncovered a JSON Web Token, which may lead to unauthorized access to web applications and sensitive user data.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~projected/kube-api-access-tm9t5/token",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "token"
+        }
+      }
+    },
+    {
+      "bom-ref": "508a61e7-3d82-49ec-b89b-1bec4b226e0d",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~secret/tls/..2026_12_03_17_09_10.4132492571/tls.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "c9843ff1-b5e8-42d3-aca4-b76b1dd10500",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/2f2762ee-0588-4c32-82f6-46eb0b9435a5/volumes/kubernetes.io~secret/tls/tls.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "jwt",
+      "description": "Uncovered a JSON Web Token, which may lead to unauthorized access to web applications and sensitive user data.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~projected/kube-api-access-wk95r/..2026_12_05_14_10_13.304633085/token",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "token"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "jwt",
+      "description": "Uncovered a JSON Web Token, which may lead to unauthorized access to web applications and sensitive user data.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~projected/kube-api-access-wk95r/token",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "token"
+        }
+      }
+    },
+    {
+      "bom-ref": "4d6f49dc-5666-4c1d-95aa-295f8e694a96",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~secret/tls/..2026_12_03_17_09_09.3940847948/tls.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "b33b713d-18d1-4884-8312-8b581071e683",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/5b3d19df-de78-4f58-91c1-41f481142eb5/volumes/kubernetes.io~secret/tls/tls.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "jwt",
+      "description": "Uncovered a JSON Web Token, which may lead to unauthorized access to web applications and sensitive user data.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/7342f389-6cf4-4981-96b0-b61052f6d99e/volumes/kubernetes.io~projected/kube-api-access-kd98h/..2026_12_05_14_09_17.2311489033/token",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "token"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "jwt",
+      "description": "Uncovered a JSON Web Token, which may lead to unauthorized access to web applications and sensitive user data.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/7342f389-6cf4-4981-96b0-b61052f6d99e/volumes/kubernetes.io~projected/kube-api-access-kd98h/token",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "token"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "jwt",
+      "description": "Uncovered a JSON Web Token, which may lead to unauthorized access to web applications and sensitive user data.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/8a74b543-b780-480b-a05e-857b55f4868a/volumes/kubernetes.io~projected/kube-api-access-zc9zd/..2026_12_05_14_09_49.3037414130/token",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "token"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "jwt",
+      "description": "Uncovered a JSON Web Token, which may lead to unauthorized access to web applications and sensitive user data.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/8a74b543-b780-480b-a05e-857b55f4868a/volumes/kubernetes.io~projected/kube-api-access-zc9zd/token",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "token"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "jwt",
+      "description": "Uncovered a JSON Web Token, which may lead to unauthorized access to web applications and sensitive user data.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/a65e9c73-daab-450b-9aed-5a437e48b656/volumes/kubernetes.io~projected/kube-api-access-xnmnp/..2026_12_05_14_08_35.2196936253/token",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "token"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "jwt",
+      "description": "Uncovered a JSON Web Token, which may lead to unauthorized access to web applications and sensitive user data.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/a65e9c73-daab-450b-9aed-5a437e48b656/volumes/kubernetes.io~projected/kube-api-access-xnmnp/token",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "token"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "jwt",
+      "description": "Uncovered a JSON Web Token, which may lead to unauthorized access to web applications and sensitive user data.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/ae5eab13-08a5-424d-b2b9-dce22f633f53/volumes/kubernetes.io~projected/kube-api-access-l46xn/..2026_12_05_14_09_17.810882408/token",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "token"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "jwt",
+      "description": "Uncovered a JSON Web Token, which may lead to unauthorized access to web applications and sensitive user data.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/ae5eab13-08a5-424d-b2b9-dce22f633f53/volumes/kubernetes.io~projected/kube-api-access-l46xn/token",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "token"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "jwt",
+      "description": "Uncovered a JSON Web Token, which may lead to unauthorized access to web applications and sensitive user data.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/d968922c-37d3-4af9-8732-8b5356c0432b/volumes/kubernetes.io~projected/kube-api-access-qtr8k/..2026_12_05_14_09_15.1738097638/token",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "token"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "jwt",
+      "description": "Uncovered a JSON Web Token, which may lead to unauthorized access to web applications and sensitive user data.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pods/d968922c-37d3-4af9-8732-8b5356c0432b/volumes/kubernetes.io~projected/kube-api-access-qtr8k/token",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "token"
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "fca549b6-0784-45f4-bc05-ba8ac0b64c9a",
+      "dependsOn": [
+        "3e863911-8327-4863-967b-1467bb4a6ed8",
+        "107fb4f3-6011-4884-b028-68c2ca48c0ba"
+      ]
+    },
+    {
+      "ref": "c68c49ae-4d47-4367-b3aa-514040aebadc",
+      "dependsOn": [
+        "701948ca-165b-4607-9d9b-b8a7aa96ec08",
+        "91c0fa3b-23f5-45b0-bdc2-1e079265a170"
+      ]
+    },
+    {
+      "ref": "6a776275-76b5-43da-bdd4-516cd6c059da",
+      "dependsOn": [
+        "cb7f42c1-9b45-4992-b8a5-a74ea5b73079",
+        "9e20a577-3711-4b15-b0b4-2cd7a2771a1f"
+      ]
+    },
+    {
+      "ref": "9a06c803-d328-4769-9000-98627334a71a",
+      "dependsOn": [
+        "2672c3a5-83da-4098-a4b4-a7e1fdf93bc6",
+        "90c75d0e-1b92-44ba-b2da-37a9ee1a8af1"
+      ]
+    },
+    {
+      "ref": "b78505ac-1435-46a2-a76f-720755971ef0",
+      "dependsOn": [
+        "4fb551a4-e1f8-47db-a6e2-bd545e31ba47",
+        "d23f51b1-12ad-416d-8ce8-8d8bf0d3258c"
+      ]
+    },
+    {
+      "ref": "65f762ca-bebb-4741-9b66-94171d9854be",
+      "dependsOn": [
+        "41ebb562-7e2b-4aae-b54f-15162c40e4a0",
+        "0d562382-d456-4ecc-ab57-677790b37982"
+      ]
+    },
+    {
+      "ref": "8bc576fa-dc2d-43e4-965b-90a6540137df",
+      "dependsOn": [
+        "bafa43b0-72b8-4878-b3a8-58bf75239f12",
+        "2fedbbae-309d-4ec7-be7d-4ec1e503901c"
+      ]
+    },
+    {
+      "ref": "2d2aa74f-cafc-4eef-8285-807c01c252d8",
+      "dependsOn": [
+        "0d511cfe-394a-43a9-a80d-49abfaa8f2b3",
+        "71810d3f-42fa-4fcb-90de-0b856baf0607"
+      ]
+    },
+    {
+      "ref": "6f08165b-4e41-4643-a748-b76e8da5bac7",
+      "dependsOn": [
+        "351f7f7f-0d17-46b1-b0f2-be5770c69c6d",
+        "9c735555-7669-4804-b5e4-753b95bba43a"
+      ]
+    },
+    {
+      "ref": "1fa35c5e-83ef-44ee-a8ab-f1cf0d2a1035",
+      "dependsOn": [
+        "7b580fd8-a403-4962-810b-c7de0fc84f99",
+        "fb2556d9-6150-4463-b16a-4d933bb09cc9"
+      ]
+    },
+    {
+      "ref": "e4400184-8769-447c-8412-e4c547283e18",
+      "dependsOn": [
+        "df53a3d3-0555-42b0-9a5d-5ef527d66b39",
+        "7eae3d8b-c806-4868-9be8-0430a092e0b6"
+      ]
+    },
+    {
+      "ref": "b648711c-5782-425b-bea7-bf8b5570038b",
+      "dependsOn": [
+        "3152c161-058f-4a71-8f40-4b2629509848",
+        "3290aa59-cab9-4334-8854-37d2703ee438"
+      ]
+    },
+    {
+      "ref": "1a1c61fe-e424-492a-9bc9-f22fcddfb76c",
+      "dependsOn": [
+        "c723a2b5-0d45-450d-b6de-e67ff528c282",
+        "776b2373-0096-4c88-aa95-caf2d122e020"
+      ]
+    },
+    {
+      "ref": "5c18a0dd-cffa-48b7-8601-a4d6444a45cf",
+      "dependsOn": [
+        "d94769f6-634e-4195-94b4-45530e676294",
+        "0f53d4af-1a47-430c-adf6-1586758a1253"
+      ]
+    },
+    {
+      "ref": "7f8ae43f-5049-4d24-8ae7-27a681aa80dc",
+      "dependsOn": [
+        "23a744b0-b2e6-4c70-b623-0264284a752b",
+        "c54bf5c3-0a11-4615-908e-04d91b659d1e"
+      ]
+    },
+    {
+      "ref": "d6dc22c9-4731-40c4-8b75-05fc92d184b3",
+      "dependsOn": [
+        "13da4612-e38e-49df-9850-c654a7eb59dd",
+        "a126024d-12ae-4c45-adf9-c92c1c9d0dc1"
+      ]
+    },
+    {
+      "ref": "f945e911-afa6-42e0-9cf4-cdd0d1aec566",
+      "dependsOn": [
+        "980c4886-510e-46a9-b0ca-fb6c72007042",
+        "a0e51707-3ed3-4205-bdc3-8f7b77ff7439"
+      ]
+    },
+    {
+      "ref": "fe51e16d-f9e6-4c7d-b236-eeb3f0e59e3a",
+      "dependsOn": [
+        "75fa684f-c4de-4bf1-8ba9-73138240ca60",
+        "9da5c699-957a-4a07-b799-f1b798df4e9c"
+      ]
+    },
+    {
+      "ref": "eaf75e99-ce65-4f45-a57b-5ba4a3828cfd",
+      "dependsOn": [
+        "cbc84a8a-ba0c-49b3-b7f8-5a6b75a36fc3",
+        "0e80b6b6-fe63-44f1-a222-fe2bebe4f4dc"
+      ]
+    },
+    {
+      "ref": "caa2cc73-4330-4c7a-8983-9c2fed4a22bc",
+      "dependsOn": [
+        "e0a5a9ad-ebe4-4c95-98d4-1094d281d025",
+        "0223a225-80a3-4fe6-89d0-8a12d2b2e609"
+      ]
+    },
+    {
+      "ref": "dfa16669-30ef-45ec-9b48-6e69957f962c",
+      "dependsOn": [
+        "82dd5a09-9dfd-4204-8161-00d508b37dd5",
+        "43c7edd8-a537-4699-a49c-31a98aeecb0c"
+      ]
+    },
+    {
+      "ref": "0a2ea772-ddb5-4d27-b8a4-ccbc551643c2",
+      "dependsOn": [
+        "d0fbc3a5-b86f-413b-823c-0637f312fedc",
+        "03be7088-f75e-44b4-a92b-64df41103234"
+      ]
+    },
+    {
+      "ref": "d7f9ce26-f904-46ae-b232-8c0c744d412b",
+      "dependsOn": [
+        "a07c44e7-6ae8-4ab0-a3fe-d60998e0e9bf",
+        "644bde0a-e531-4bcf-ac1c-0796f5ea93c0"
+      ]
+    },
+    {
+      "ref": "03fe4b9a-76f9-4b12-af51-ab1d388a7430",
+      "dependsOn": [
+        "7af05b39-1d4a-4f2a-a14e-afaacbcaf74e",
+        "d492c83f-2bc0-46fb-a5a7-6d6ce02fa7ce"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:f029f022-7c0e-4035-af6b-ce7c7a83154a",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-05T14:37:41+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.76.2"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "df8337e2-2a08-4eeb-94d0-5a011ce60ff7",
+      "type": "container",
+      "name": "/home/jls/repos/personal/crypto-agility-lab/.lab/apps.tar",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:DiffID",
+          "value": "sha256:7c67cc6d2e44f101318d5969f66d3d1924bd60e5cb07012fd3775050ef5d4246"
+        },
+        {
+          "name": "aquasecurity:trivy:ImageID",
+          "value": "sha256:c8f3fd3a6d3651c4a7054bb18b84a5c6859b6386c86ddc2ba8072d2a34d90e7f"
+        },
+        {
+          "name": "aquasecurity:trivy:Labels:io.buildah.version",
+          "value": "1.43.5"
+        },
+        {
+          "name": "aquasecurity:trivy:Reference",
+          "value": "localhost/crypto-lab-apps:01"
+        },
+        {
+          "name": "aquasecurity:trivy:RepoTag",
+          "value": "localhost/crypto-lab-apps:01"
+        },
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        },
+        {
+          "name": "aquasecurity:trivy:Size",
+          "value": "19043840"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "079e831a-5ce5-4658-8203-af45feaec8cd",
+      "type": "library",
+      "name": "crypto-agility-lab",
+      "purl": "pkg:golang/crypto-agility-lab",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:7c67cc6d2e44f101318d5969f66d3d1924bd60e5cb07012fd3775050ef5d4246"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "crypto-agility-lab"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gobinary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "0a8e3f42-6607-4bd1-a0a2-e755c6676916",
+      "type": "application",
+      "name": "backend",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "gobinary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "68a6b0e1-eefb-4d72-97c5-909008445ef3",
+      "type": "library",
+      "name": "stdlib",
+      "version": "v1.26.2",
+      "purl": "pkg:golang/stdlib@v1.26.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:7c67cc6d2e44f101318d5969f66d3d1924bd60e5cb07012fd3775050ef5d4246"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "stdlib@v1.26.2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gobinary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "94eabe7d-6328-4892-9042-2cde394a00b8",
+      "type": "library",
+      "name": "crypto-agility-lab",
+      "purl": "pkg:golang/crypto-agility-lab",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:7c67cc6d2e44f101318d5969f66d3d1924bd60e5cb07012fd3775050ef5d4246"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "crypto-agility-lab"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gobinary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "ec3c0918-b1bc-4c5f-a27c-7f24a3d8723a",
+      "type": "library",
+      "name": "stdlib",
+      "version": "v1.26.2",
+      "purl": "pkg:golang/stdlib@v1.26.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:LayerDiffID",
+          "value": "sha256:7c67cc6d2e44f101318d5969f66d3d1924bd60e5cb07012fd3775050ef5d4246"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "stdlib@v1.26.2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gobinary"
+        }
+      ]
+    },
+    {
+      "bom-ref": "f6362225-3f0a-4162-8894-379e64ea91f0",
+      "type": "application",
+      "name": "frontend",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "gobinary"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "079e831a-5ce5-4658-8203-af45feaec8cd",
+      "dependsOn": [
+        "68a6b0e1-eefb-4d72-97c5-909008445ef3"
+      ]
+    },
+    {
+      "ref": "0a8e3f42-6607-4bd1-a0a2-e755c6676916",
+      "dependsOn": [
+        "079e831a-5ce5-4658-8203-af45feaec8cd"
+      ]
+    },
+    {
+      "ref": "68a6b0e1-eefb-4d72-97c5-909008445ef3",
+      "dependsOn": []
+    },
+    {
+      "ref": "94eabe7d-6328-4892-9042-2cde394a00b8",
+      "dependsOn": [
+        "ec3c0918-b1bc-4c5f-a27c-7f24a3d8723a"
+      ]
+    },
+    {
+      "ref": "df8337e2-2a08-4eeb-94d0-5a011ce60ff7",
+      "dependsOn": [
+        "0a8e3f42-6607-4bd1-a0a2-e755c6676916",
+        "f6362225-3f0a-4162-8894-379e64ea91f0"
+      ]
+    },
+    {
+      "ref": "ec3c0918-b1bc-4c5f-a27c-7f24a3d8723a",
+      "dependsOn": []
+    },
+    {
+      "ref": "f6362225-3f0a-4162-8894-379e64ea91f0",
+      "dependsOn": [
+        "94eabe7d-6328-4892-9042-2cde394a00b8"
+      ]
+    }
+  ],
+  "vulnerabilities": []
+}

@@ -1,0 +1,161 @@
+{
+  "collector": "image-filesystem",
+  "access_level": "artefact",
+  "reference": {
+    "certificates": 20,
+    "discovered": 0,
+    "missed": 20
+  },
+  "observed": {
+    "unique_certificates": 0,
+    "certificate_occurrences": 0,
+    "public_keys": 0,
+    "private_key_locations": 0,
+    "tokens": 0
+  },
+  "certificates": [
+    {
+      "id": "C-01",
+      "name": "frontend serving",
+      "dependency": "W-01",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-02",
+      "name": "backend serving",
+      "dependency": "W-02",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-03",
+      "name": "lab root CA",
+      "dependency": "W-03",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-04",
+      "name": "cluster CA",
+      "dependency": "P-01",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-05",
+      "name": "API server serving",
+      "dependency": "P-02",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-06",
+      "name": "etcd CA",
+      "dependency": "P-03",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-07",
+      "name": "etcd server",
+      "dependency": "P-03",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-08",
+      "name": "etcd peer",
+      "dependency": "P-03",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-09",
+      "name": "etcd healthcheck client",
+      "dependency": "P-03",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-10",
+      "name": "API server etcd client",
+      "dependency": "P-03",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-11",
+      "name": "front-proxy CA",
+      "dependency": "P-04",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-12",
+      "name": "front-proxy client",
+      "dependency": "P-04",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-13",
+      "name": "API server kubelet client",
+      "dependency": "P-05",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-14",
+      "name": "kubelet serving",
+      "dependency": "P-05",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-15",
+      "name": "kubelet serving CA",
+      "dependency": "P-05",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-16",
+      "name": "administrator client",
+      "dependency": "P-06",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-17",
+      "name": "super-admin client",
+      "dependency": "P-06",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-18",
+      "name": "controller manager client",
+      "dependency": "P-06",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-19",
+      "name": "scheduler client",
+      "dependency": "P-06",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-20",
+      "name": "kubelet client",
+      "dependency": "P-06",
+      "status": "missed",
+      "occurrences": 0
+    }
+  ],
+  "not_in_reference": 0,
+  "not_in_reference_by_directory": null,
+  "token_algorithms": {}
+}

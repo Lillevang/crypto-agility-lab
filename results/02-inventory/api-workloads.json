@@ -1,0 +1,197 @@
+{
+  "pods": [
+    {
+      "namespace": "crypto-lab",
+      "name": "backend-675886f8dc-lqpdl",
+      "labels": {
+        "app": "backend",
+        "pod-template-hash": "675886f8dc"
+      },
+      "owner_annotations": {},
+      "secrets": [
+        "backend-tls"
+      ],
+      "configmaps": [],
+      "service_account_token": true,
+      "crypto_flags": []
+    },
+    {
+      "namespace": "crypto-lab",
+      "name": "frontend-8465688745-467gx",
+      "labels": {
+        "app": "frontend",
+        "pod-template-hash": "8465688745"
+      },
+      "owner_annotations": {},
+      "secrets": [
+        "frontend-tls"
+      ],
+      "configmaps": [
+        "lab-ca"
+      ],
+      "service_account_token": true,
+      "crypto_flags": []
+    },
+    {
+      "namespace": "kube-system",
+      "name": "coredns-7d764666f9-dcmnq",
+      "labels": {
+        "k8s-app": "kube-dns",
+        "pod-template-hash": "7d764666f9"
+      },
+      "owner_annotations": {},
+      "secrets": [],
+      "configmaps": [
+        "coredns"
+      ],
+      "service_account_token": true,
+      "crypto_flags": []
+    },
+    {
+      "namespace": "kube-system",
+      "name": "coredns-7d764666f9-ksbkv",
+      "labels": {
+        "k8s-app": "kube-dns",
+        "pod-template-hash": "7d764666f9"
+      },
+      "owner_annotations": {},
+      "secrets": [],
+      "configmaps": [
+        "coredns"
+      ],
+      "service_account_token": true,
+      "crypto_flags": []
+    },
+    {
+      "namespace": "kube-system",
+      "name": "etcd-crypto-lab-control-plane",
+      "labels": {
+        "component": "etcd",
+        "tier": "control-plane"
+      },
+      "owner_annotations": {},
+      "secrets": [],
+      "configmaps": [],
+      "service_account_token": false,
+      "crypto_flags": [
+        "--cert-file=/etc/kubernetes/pki/etcd/server.crt",
+        "--client-cert-auth=true",
+        "--key-file=/etc/kubernetes/pki/etcd/server.key",
+        "--peer-cert-file=/etc/kubernetes/pki/etcd/peer.crt",
+        "--peer-client-cert-auth=true",
+        "--peer-key-file=/etc/kubernetes/pki/etcd/peer.key",
+        "--peer-trusted-ca-file=/etc/kubernetes/pki/etcd/ca.crt",
+        "--trusted-ca-file=/etc/kubernetes/pki/etcd/ca.crt"
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "kindnet-xblzq",
+      "labels": {
+        "app": "kindnet",
+        "controller-revision-hash": "5dd4f48655",
+        "k8s-app": "kindnet",
+        "pod-template-generation": "1",
+        "tier": "node"
+      },
+      "owner_annotations": {},
+      "secrets": [],
+      "configmaps": [],
+      "service_account_token": true,
+      "crypto_flags": []
+    },
+    {
+      "namespace": "kube-system",
+      "name": "kube-apiserver-crypto-lab-control-plane",
+      "labels": {
+        "component": "kube-apiserver",
+        "tier": "control-plane"
+      },
+      "owner_annotations": {},
+      "secrets": [],
+      "configmaps": [],
+      "service_account_token": false,
+      "crypto_flags": [
+        "--client-ca-file=/etc/kubernetes/pki/ca.crt",
+        "--etcd-cafile=/etc/kubernetes/pki/etcd/ca.crt",
+        "--etcd-certfile=/etc/kubernetes/pki/apiserver-etcd-client.crt",
+        "--etcd-keyfile=/etc/kubernetes/pki/apiserver-etcd-client.key",
+        "--kubelet-client-certificate=/etc/kubernetes/pki/apiserver-kubelet-client.crt",
+        "--kubelet-client-key=/etc/kubernetes/pki/apiserver-kubelet-client.key",
+        "--proxy-client-cert-file=/etc/kubernetes/pki/front-proxy-client.crt",
+        "--proxy-client-key-file=/etc/kubernetes/pki/front-proxy-client.key",
+        "--requestheader-client-ca-file=/etc/kubernetes/pki/front-proxy-ca.crt",
+        "--service-account-key-file=/etc/kubernetes/pki/sa.pub",
+        "--service-account-signing-key-file=/etc/kubernetes/pki/sa.key",
+        "--tls-cert-file=/etc/kubernetes/pki/apiserver.crt",
+        "--tls-private-key-file=/etc/kubernetes/pki/apiserver.key"
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "kube-controller-manager-crypto-lab-control-plane",
+      "labels": {
+        "component": "kube-controller-manager",
+        "tier": "control-plane"
+      },
+      "owner_annotations": {},
+      "secrets": [],
+      "configmaps": [],
+      "service_account_token": false,
+      "crypto_flags": [
+        "--client-ca-file=/etc/kubernetes/pki/ca.crt",
+        "--cluster-signing-cert-file=/etc/kubernetes/pki/ca.crt",
+        "--cluster-signing-key-file=/etc/kubernetes/pki/ca.key",
+        "--requestheader-client-ca-file=/etc/kubernetes/pki/front-proxy-ca.crt",
+        "--root-ca-file=/etc/kubernetes/pki/ca.crt",
+        "--service-account-private-key-file=/etc/kubernetes/pki/sa.key"
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "kube-proxy-b5ppp",
+      "labels": {
+        "controller-revision-hash": "768df7f5fd",
+        "k8s-app": "kube-proxy",
+        "pod-template-generation": "1"
+      },
+      "owner_annotations": {},
+      "secrets": [],
+      "configmaps": [
+        "kube-proxy"
+      ],
+      "service_account_token": true,
+      "crypto_flags": []
+    },
+    {
+      "namespace": "kube-system",
+      "name": "kube-scheduler-crypto-lab-control-plane",
+      "labels": {
+        "component": "kube-scheduler",
+        "tier": "control-plane"
+      },
+      "owner_annotations": {},
+      "secrets": [],
+      "configmaps": [],
+      "service_account_token": false,
+      "crypto_flags": []
+    },
+    {
+      "namespace": "local-path-storage",
+      "name": "local-path-provisioner-67b778fdf6-6nxj4",
+      "labels": {
+        "app": "local-path-provisioner",
+        "pod-template-hash": "67b778fdf6"
+      },
+      "owner_annotations": {},
+      "secrets": [],
+      "configmaps": [
+        "local-path-config"
+      ],
+      "service_account_token": true,
+      "crypto_flags": []
+    }
+  ],
+  "encryption_provider_config_flag": false,
+  "apiserver_pods_seen": 1
+}

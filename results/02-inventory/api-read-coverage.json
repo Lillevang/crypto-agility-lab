@@ -1,0 +1,170 @@
+{
+  "collector": "kubernetes-api-read",
+  "access_level": "api",
+  "reference": {
+    "certificates": 20,
+    "discovered": 3,
+    "missed": 17
+  },
+  "observed": {
+    "unique_certificates": 3,
+    "certificate_occurrences": 10,
+    "public_keys": 1,
+    "private_key_locations": 0,
+    "tokens": 0
+  },
+  "certificates": [
+    {
+      "id": "C-01",
+      "name": "frontend serving",
+      "dependency": "W-01",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-02",
+      "name": "backend serving",
+      "dependency": "W-02",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-03",
+      "name": "lab root CA",
+      "dependency": "W-03",
+      "status": "discovered",
+      "fingerprints": [
+        "b770b177659397fcbdd65b448aba8d6455dd7d6e0a4c41b91c4e3ff2a414d5b4"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-04",
+      "name": "cluster CA",
+      "dependency": "P-01",
+      "status": "discovered",
+      "fingerprints": [
+        "90acbdc59f47d513b6cddb67ed1533c5c3410364a1007dbe9aed03514bf44620"
+      ],
+      "occurrences": 8
+    },
+    {
+      "id": "C-05",
+      "name": "API server serving",
+      "dependency": "P-02",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-06",
+      "name": "etcd CA",
+      "dependency": "P-03",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-07",
+      "name": "etcd server",
+      "dependency": "P-03",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-08",
+      "name": "etcd peer",
+      "dependency": "P-03",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-09",
+      "name": "etcd healthcheck client",
+      "dependency": "P-03",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-10",
+      "name": "API server etcd client",
+      "dependency": "P-03",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-11",
+      "name": "front-proxy CA",
+      "dependency": "P-04",
+      "status": "discovered",
+      "fingerprints": [
+        "4d46daffbe6bdb15fc2b025600a8265369ecf4e63949a9840cbeea4fa70fb772"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-12",
+      "name": "front-proxy client",
+      "dependency": "P-04",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-13",
+      "name": "API server kubelet client",
+      "dependency": "P-05",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-14",
+      "name": "kubelet serving",
+      "dependency": "P-05",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-15",
+      "name": "kubelet serving CA",
+      "dependency": "P-05",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-16",
+      "name": "administrator client",
+      "dependency": "P-06",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-17",
+      "name": "super-admin client",
+      "dependency": "P-06",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-18",
+      "name": "controller manager client",
+      "dependency": "P-06",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-19",
+      "name": "scheduler client",
+      "dependency": "P-06",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-20",
+      "name": "kubelet client",
+      "dependency": "P-06",
+      "status": "missed",
+      "occurrences": 0
+    }
+  ],
+  "not_in_reference": 0,
+  "not_in_reference_by_directory": null,
+  "token_algorithms": {}
+}

@@ -1,0 +1,2026 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:16eb654d-b2d2-4672-9923-f15c56ce26db",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-05T14:37:41Z",
+    "tools": {
+      "services": [
+        {
+          "provider": {
+            "name": "PQCA"
+          },
+          "name": "cbomkit-theia",
+          "version": "edge",
+          "services": [
+            {
+              "name": "Certificate File Plugin"
+            },
+            {
+              "name": "Secret Detection Plugin"
+            },
+            {
+              "name": "OpenSSL Config Plugin"
+            },
+            {
+              "name": "Problematic CA Detection Plugin"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "5fc8c193-9964-4d7a-8c94-4c0bb141a5b3",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver-etcd-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "5209460a-8800-47fd-89af-f82bac443534",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver-etcd-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "34c8eff2-40e3-41d0-890b-3bf474df99e6",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver-etcd-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "67e75095-3f75-436c-8297-5c7639a0b6a1",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver-etcd-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "43c245b2-2fe7-475f-9bd5-a687e45fe04b",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver-etcd-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "67e75095-3f75-436c-8297-5c7639a0b6a1",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAy+jA87reEdQ07qkP9Kn0qewyx5IbR9+klE2N95TT2hV4ZkR74gNT2TX9HrhBQdP1Sepd915gaEtJaxtzCPjLxvKnUeQwIrR3zKkgEMx+j5OKh1FG5ylwbw8dfs13abph+6oh3wqqeiXRa/qsJPwBBQmbtpY9EZOBC2KR94qTFYOta4OUAFvJ48n0UVndWSeBAzY/uouq8XTWEaD817q2ievhpIFS7Wm9GoInkEk2WXHRb23Hgna5Em9pw69bDtLEEYZ/J7fGRFQaxQm7hhzaiAapao2rGUIwrqYuq6Y1OXBwmO0AQHqr1btfGodIjdfR7iMa33xs82Rc0eghuA0JgwIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "4b378bfa-dcbf-4a12-be73-ddad563a83d9",
+      "type": "cryptographic-asset",
+      "name": "kube-apiserver-etcd-client",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver-etcd-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kube-apiserver-etcd-client",
+          "issuerName": "etcd-ca",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2027-12-03T17:08:38Z",
+          "signatureAlgorithmRef": "34c8eff2-40e3-41d0-890b-3bf474df99e6",
+          "subjectPublicKeyRef": "43c245b2-2fe7-475f-9bd5-a687e45fe04b",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "ef6d195c-1d02-44e2-9fb4-05968592ee14",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver-kubelet-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "e74197f3-5762-44f1-a3fa-effbc7d66839",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver-kubelet-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "6b4cebae-61e1-4f82-ac8c-a92c7631bec1",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver-kubelet-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "eaf88bcb-e6a1-4758-84e2-70b007050b4a",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver-kubelet-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "c84eb760-bfea-41ad-818d-39b2bba6c91c",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver-kubelet-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "eaf88bcb-e6a1-4758-84e2-70b007050b4a",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4HB/i26UezMMC1CqncPeOTsWSzBBNYYKXtsAyZlzAOlsyFTlXdtAQ3cZsGe2A7YYymOXzH3l8AJ7AEeS/JqHiqASWQlnhU8exSyrdfbntpkL0zlxc4QYDmnt8hGwmBS2XBabd6WGOtC/rle/Aq4vZ3yO9cbqt2/vDaExdsJdluRYAXygrE6bKm7w1v5o4moBk2QBfvoS0OlgZhORmOUv7YJL6jZu9s5v9AkIP+14DQjpbkdKFXXAsro8VS+PBjqfVYIvOimvfpr1a3pEj3uPKKYIlqfDQQLS2PFjyUuPMrozWVoyNcsTZblJuK3sK48KnrAWmZ88VApoHLMM2XXa/wIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "ba1633ae-08df-4827-b711-ae4eb62abd87",
+      "type": "cryptographic-asset",
+      "name": "kube-apiserver-kubelet-client",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver-kubelet-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kube-apiserver-kubelet-client",
+          "issuerName": "kubernetes",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2027-12-03T17:08:38Z",
+          "signatureAlgorithmRef": "6b4cebae-61e1-4f82-ac8c-a92c7631bec1",
+          "subjectPublicKeyRef": "c84eb760-bfea-41ad-818d-39b2bba6c91c",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "6474a00e-5ff7-478f-85da-d21b2c3d0dda",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "c4160bdf-7100-4be3-bfcc-840089ec3c50",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "683a95e8-1c88-4e67-8765-5c839e372bca",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "8a2a45b1-a7be-486e-b572-a5eae09f090d",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "83fa3cbf-278c-475d-83aa-62b34d28489c",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "8a2a45b1-a7be-486e-b572-a5eae09f090d",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3uUj4r3GvCrazxoWBa9VEBH2vpQGJPbHEdk9zjHmtfKBmebODHsMGgqkoQ7g6ff2kMUDT/6/drtsm3ubk6VSkJ6YfWBgyB3bVrZH+7Hn+MmOzlLUeqdgEZQm/CmQ4QdZikYTzfQIMpS4OOpMoUSI5RdeeTDD1vVmGxW7MgirOXwidzOLiLRiflQlyNAUg72N74ZZhw5oJpCm7slOjvCu/sTkztF96hzW/4KM17EeI5I32SSFfeoYLblNMoD3BfWSRp/V1r1kngJheZcZBVahCAnN9goqMpHDaioYdUuUYLsyKrsmqjEuuMo7pgDR+lMCd2xwwrlgQcMjfvCZzZvIyQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "e31e48d8-03b2-4acc-b952-12ee46886ce6",
+      "type": "cryptographic-asset",
+      "name": "kube-apiserver",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kube-apiserver",
+          "issuerName": "kubernetes",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2027-12-03T17:08:38Z",
+          "signatureAlgorithmRef": "683a95e8-1c88-4e67-8765-5c839e372bca",
+          "subjectPublicKeyRef": "83fa3cbf-278c-475d-83aa-62b34d28489c",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "bfc1b487-d2e6-40c1-8869-896985a4ccb9",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "8314d812-4e4f-4f57-bbc0-7cb57b026f6f",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "eca6fd21-ab6a-4f69-bb7d-39cbef28a177",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "509c0a22-de59-4d59-b37f-0e8ce23c913a",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "e333391d-02fb-4c4a-860f-be966b4f1bda",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "509c0a22-de59-4d59-b37f-0e8ce23c913a",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm0e7Pv/5A7R/BEOZaj3J60fbyJSRwUFRQKW2s6TQNCBu8gh0pxSINxHPhdL4Wf5qJBdH/Eq6QZRSsS7vEpsQXxciw+F8KeIfO+49usazB2yh8Slp5wgaa6rxS+C9PnXhPjzbiPUrm0Pk7mdAaw4WbJWvDvBZm/JEloGNABKZrzxjzCjeSpGaehGln3z2JtGNxWJnotXObx6bI84XYjyTYDHPTc8u/ouN3PidEZHSWqPfyysFDcQysSjM4wTNX7XJ/5vsgcE+Xn8bXyxqv2XKIPmpI7zn92BKj8NwTn2iQYDq0YtEIEglwQgBFG9Eeusl94KROyD7dZaIQkygYABSyQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "a018bb43-a1f2-46d8-969f-a9acb6a7dab0",
+      "type": "cryptographic-asset",
+      "name": "kubernetes",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kubernetes",
+          "issuerName": "kubernetes",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2036-11-30T17:08:38Z",
+          "signatureAlgorithmRef": "eca6fd21-ab6a-4f69-bb7d-39cbef28a177",
+          "subjectPublicKeyRef": "e333391d-02fb-4c4a-860f-be966b4f1bda",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "47195a53-2531-4e4e-adbb-6c4e93201790",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "7b8bb2d3-36d7-489c-af09-bacbf1036b3f",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "1e08a49f-dfa1-4b61-ac2b-954ba30f0b66",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "09eaefff-c8c7-4afe-94d9-9bbdc4f27688",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "14a4a0ed-6675-4c1e-a3ea-29e70733818b",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "09eaefff-c8c7-4afe-94d9-9bbdc4f27688",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1Ly2FHnUjSrc0ClF2sUXu/vgPxWm8PUVs87Y2+09ZUcLdbklVwWSDjWbiH79DOmLPqrC+NT/k0LqZu4pQY3DaEMd2Vra/WfN0zyWZwXGmAiSMi/MX7zjwL9RMqflCzQl2giqMvqInuI8ieX3e+kUyu+QnM/6PGHXJ9sLkL4lFDQpLyyRUBjVwdfMpu5Vio2mGnERJPnY7QbHDfzZSaItmzhHs2wav7/QynpttmRIoE94e4u8Fi7M9YKZyP6FEBwigdA4LAwjbCla0EQfRPo1T4i0EtLIw48yyPbtOcvTXgaDgSlAy8sAxmxxGRhsEULsZNdqRD9Fr7PE0HzOClyxWQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "68c5231f-e6de-432f-9a26-9f22b904cf15",
+      "type": "cryptographic-asset",
+      "name": "etcd-ca",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "etcd-ca",
+          "issuerName": "etcd-ca",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2036-11-30T17:08:38Z",
+          "signatureAlgorithmRef": "1e08a49f-dfa1-4b61-ac2b-954ba30f0b66",
+          "subjectPublicKeyRef": "14a4a0ed-6675-4c1e-a3ea-29e70733818b",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "6627ef98-38a8-449c-a5d0-968396655d70",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/healthcheck-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "c89fd867-6771-40a7-8b71-ee9116f66ea5",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/healthcheck-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "5059628a-5dbc-4fe0-ab91-9c7e16a98a9c",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/healthcheck-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "2e30c46f-567e-4068-a0fe-76de0e2e19ac",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/healthcheck-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "d732fbf1-c447-4578-9461-a4c9e9d21e1e",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/healthcheck-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "2e30c46f-567e-4068-a0fe-76de0e2e19ac",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2xzCYQ4uJoGCDp5CmGo3FKEUsMP2aERAOrpL96omyEtb5Dxrm9/hi7MpRWdvVZurfzgdB2osmI+g2aEo84ZjTuRyryUB+81UqscUoIyYIHvb1/p6qN5NJ8Mt+9TZYgyaemcSP/yQQJ5KmOVXJQtOj+sHBhpEIoixSgIM9JiyRKStM+VaI4XooP36nV6MVjP2Xm6e8cYAMIx5jr1JeUtkHljT6Y4pz2b9JJhap+KVBwzFvTYpChybLYfHg6vEFY3vzWxjaINQxihAuDLZAINPFG+LcYdNApcdktlmfpi1Cigsb5clXosoTLzEcXtRFuUsYiTOY6h1PwRtvvxU+qEwEwIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "720a2234-2df2-429d-9751-387cf423407e",
+      "type": "cryptographic-asset",
+      "name": "kube-etcd-healthcheck-client",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/healthcheck-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kube-etcd-healthcheck-client",
+          "issuerName": "etcd-ca",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2027-12-03T17:08:38Z",
+          "signatureAlgorithmRef": "5059628a-5dbc-4fe0-ab91-9c7e16a98a9c",
+          "subjectPublicKeyRef": "d732fbf1-c447-4578-9461-a4c9e9d21e1e",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "1923d639-49ea-4683-aff9-a3d831a81dbb",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/peer.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "f0f47b67-4c2f-41a1-8c9e-b2fed4800113",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/peer.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "b37a5bb4-335a-489e-a92d-e2efc04b6690",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/peer.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "c888d2a9-fc76-4b4c-8f7f-b755c322176a",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/peer.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "7606ec74-778c-46b3-9d26-37de62344a41",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/peer.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "c888d2a9-fc76-4b4c-8f7f-b755c322176a",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqT3yLPo9L6InxROkcUw30LdN7yYb2ugMCVme+e+0/kisbjGQt0+WmcmOZvfNYWP3qz3zTx/SJWG+NbCL8wMLRVuad8R9sCtJSHK0pSE42PiYh9bl3g9kgU9md868+D5pgp0cVnsvMVf40Nbu8smjj7O5XDXt4slMCRn8BKgScz5xJdA6XvgPzV1GR2AuAw7qOaCJyiq2IIr0sga1SEMeTU2adONRio8DVmkCPM+UEnBHNlyZXDYesdgkCyQO6VCnggo/Se+qHC+9Wf3OPqD+4NpY42KroYj3n6pgHYBQuiMkyQmQYPJhMEkMGR2zHA1xI61oDqoksrALBfLcj7DEMwIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "0f5b0cf0-6d86-4dc1-ae47-b0e0161997ef",
+      "type": "cryptographic-asset",
+      "name": "crypto-lab-control-plane",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/peer.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "crypto-lab-control-plane",
+          "issuerName": "etcd-ca",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2027-12-03T17:08:38Z",
+          "signatureAlgorithmRef": "b37a5bb4-335a-489e-a92d-e2efc04b6690",
+          "subjectPublicKeyRef": "7606ec74-778c-46b3-9d26-37de62344a41",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "ec529a1d-221d-44cf-9718-f4cc611b30f4",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/server.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "408b5388-1d74-4341-9a2c-45ff7c3d6c78",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/server.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "5a3b1bdc-26a0-4ec0-b482-937de8bce6f5",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/server.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "92f6788a-dc71-4caa-a1f5-d5208a1c34bc",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/server.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "0289e42e-373a-4889-acfc-839fd826abcb",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/server.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "92f6788a-dc71-4caa-a1f5-d5208a1c34bc",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqh5ha1b0DoV/AJTxbokIpNLPOBJrb7qayGLb9HgakShrd9n7x32ans11zSulpmn7WEnWscnm5XumyCgIrfKwgMJtkhy65CSL1slz/JKjlE9f85b1jDOz6VPGt97gtTs22zE4fxMzXO1pBTklwuqixhsxVe1tV8GCQFRJcS6t3KK6fRbEWsDfm1SwmlPk7KJ9mRsVCIR/N9Hj9WjFLchohVMvQtpj2zAI6rtH8JB4TNuopqXupOLn1YwY6hstwwjnm4QQG8Awa0L8lrfeCnnLeLhxN8Ow6LKEsKRQdXlUz5FCXEMkdzO3UD7iTosvQ0y48BvTX73WXiMrnswJw4c61QIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "0142af3d-56a3-4819-ab33-015cac111ad8",
+      "type": "cryptographic-asset",
+      "name": "crypto-lab-control-plane",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/server.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "crypto-lab-control-plane",
+          "issuerName": "etcd-ca",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2027-12-03T17:08:38Z",
+          "signatureAlgorithmRef": "5a3b1bdc-26a0-4ec0-b482-937de8bce6f5",
+          "subjectPublicKeyRef": "0289e42e-373a-4889-acfc-839fd826abcb",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "8c79a847-cb27-4bbd-ab98-717795f1caad",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/front-proxy-ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "d85d9373-e1a9-4940-b18c-e583cd517a19",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/front-proxy-ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "8529e161-0b68-47ee-8ac0-429f2e66494f",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/front-proxy-ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "450a2e9d-2705-4bc1-a502-3222ef3dd589",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/front-proxy-ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "e0710626-71e1-4f33-9ac9-25868f24dde9",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/front-proxy-ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "450a2e9d-2705-4bc1-a502-3222ef3dd589",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6698CQI9kZ09AV0O+WOQEqU/DMMg2JmuOPkUHbpt1BRIh6vuxKIYTLbzaWxdvlJ/IcsDshdTNO0eKBoQmoEciaQd9hFGn1CtxO9kr+dSXMZO/Iu47uSKeIFcjWQwqHcMJs99k2eGBhd/yXvIlSIhDyRoK003K9c/+2wn4M5spqGoRHmY5t3Luvvey+EbqpIhEVdzG0VET2+BhKHZGfOzuVJhm9DPNyRZ5Bjs/t9zMtTOUFo5XOrB6l1OZP/9LPMIGHPsOpbabUljCagZuviwmIaptlDzGg1v4o07W4XFiXjGio8CgtgvDoLpmJjlStzBXYq5324An+NmbkjhK0BuHwIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "af44071b-9726-4d42-b9ec-eee80016d6f6",
+      "type": "cryptographic-asset",
+      "name": "front-proxy-ca",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/front-proxy-ca.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "front-proxy-ca",
+          "issuerName": "front-proxy-ca",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2036-11-30T17:08:38Z",
+          "signatureAlgorithmRef": "8529e161-0b68-47ee-8ac0-429f2e66494f",
+          "subjectPublicKeyRef": "e0710626-71e1-4f33-9ac9-25868f24dde9",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "731ebc6f-684f-4232-b23c-a19555ab32a8",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/front-proxy-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "76e915b4-9b68-4a63-8f35-d727f0b35adb",
+      "type": "cryptographic-asset",
+      "name": "SHA256",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/front-proxy-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      }
+    },
+    {
+      "bom-ref": "d2d7922d-8c8c-4b7f-9fa1-c64a368b7c13",
+      "type": "cryptographic-asset",
+      "name": "SHA256-RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/front-proxy-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256",
+          "padding": "pkcs1v15",
+          "cryptoFunctions": [
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.11"
+      }
+    },
+    {
+      "bom-ref": "41003bef-f15d-44de-ad06-39d4381ffdb4",
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/front-proxy-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate",
+            "sign"
+          ]
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "efff1bb6-0ed3-4e31-93da-234a92cdf47e",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/front-proxy-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "41003bef-f15d-44de-ad06-39d4381ffdb4",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApzEMD2DmQio/8vfotPUl6Gxe4aFpi5u2PodqtrCvhNJuh8cnRXarrFm4bit0+p+/nc9/6nGzsEvlZnPK5og1PkQFa+whBUwU/+UYyj+JRYa/LwDSLiQ1gfs0UoHJ8D2o0agLzC6+wqKgSsXjvfWQRaVFhdUKniWY6Ki2th4lxcffZZzaSG0b+S2NFIjeuX3bMmfHzDqMKzABIrDVfAbG/2XNP+D+rx40a0SqsmHHE0G1IDIYByxtQC/hocDHpv+belfCHWDDSv0LCbp37+4O7YOvv0ceOznQOVy0+sMVuVf3cJQtOLgonVNAd7JPulZ0vnKAGTeRN0rZPCez0JufVQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "20c0a303-feb2-40e0-9d37-d464bb8a7db8",
+      "type": "cryptographic-asset",
+      "name": "front-proxy-client",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/front-proxy-client.crt"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "front-proxy-client",
+          "issuerName": "front-proxy-ca",
+          "notValidBefore": "2026-12-03T17:03:38Z",
+          "notValidAfter": "2027-12-03T17:08:38Z",
+          "signatureAlgorithmRef": "d2d7922d-8c8c-4b7f-9fa1-c64a368b7c13",
+          "subjectPublicKeyRef": "efff1bb6-0ed3-4e31-93da-234a92cdf47e",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      }
+    },
+    {
+      "bom-ref": "028123b8-349e-478f-a4b8-6f9e6f4eb31b",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver-etcd-client.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "33c9c6b9-808b-4dec-b13f-ef92886d71b6",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver-etcd-client.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAy+jA87reEdQ07qkP9Kn0qewyx5IbR9+klE2N95TT2hV4ZkR74gNT2TX9HrhBQdP1Sepd915gaEtJaxtzCPjLxvKnUeQwIrR3zKkgEMx+j5OKh1FG5ylwbw8dfs13abph+6oh3wqqeiXRa/qsJPwBBQmbtpY9EZOBC2KR94qTFYOta4OUAFvJ48n0UVndWSeBAzY/uouq8XTWEaD817q2ievhpIFS7Wm9GoInkEk2WXHRb23Hgna5Em9pw69bDtLEEYZ/J7fGRFQaxQm7hhzaiAapao2rGUIwrqYuq6Y1OXBwmO0AQHqr1btfGodIjdfR7iMa33xs82Rc0eghuA0JgwIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "4863c130-21ea-41b0-a8da-5f42544ba1b6",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver-kubelet-client.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "3ca09591-0073-436d-8a58-e4c1369101c3",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver-kubelet-client.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4HB/i26UezMMC1CqncPeOTsWSzBBNYYKXtsAyZlzAOlsyFTlXdtAQ3cZsGe2A7YYymOXzH3l8AJ7AEeS/JqHiqASWQlnhU8exSyrdfbntpkL0zlxc4QYDmnt8hGwmBS2XBabd6WGOtC/rle/Aq4vZ3yO9cbqt2/vDaExdsJdluRYAXygrE6bKm7w1v5o4moBk2QBfvoS0OlgZhORmOUv7YJL6jZu9s5v9AkIP+14DQjpbkdKFXXAsro8VS+PBjqfVYIvOimvfpr1a3pEj3uPKKYIlqfDQQLS2PFjyUuPMrozWVoyNcsTZblJuK3sK48KnrAWmZ88VApoHLMM2XXa/wIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "1e6482da-de93-493e-8ef6-8fc758224174",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "6a172d68-5723-4fd0-8a4f-44aae6a84779",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/apiserver.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3uUj4r3GvCrazxoWBa9VEBH2vpQGJPbHEdk9zjHmtfKBmebODHsMGgqkoQ7g6ff2kMUDT/6/drtsm3ubk6VSkJ6YfWBgyB3bVrZH+7Hn+MmOzlLUeqdgEZQm/CmQ4QdZikYTzfQIMpS4OOpMoUSI5RdeeTDD1vVmGxW7MgirOXwidzOLiLRiflQlyNAUg72N74ZZhw5oJpCm7slOjvCu/sTkztF96hzW/4KM17EeI5I32SSFfeoYLblNMoD3BfWSRp/V1r1kngJheZcZBVahCAnN9goqMpHDaioYdUuUYLsyKrsmqjEuuMo7pgDR+lMCd2xwwrlgQcMjfvCZzZvIyQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "10b18470-fa8d-4b1c-9b04-18f4076d9ca3",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/ca.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "4594412e-3e91-4adb-adf1-1f52f946938b",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/ca.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm0e7Pv/5A7R/BEOZaj3J60fbyJSRwUFRQKW2s6TQNCBu8gh0pxSINxHPhdL4Wf5qJBdH/Eq6QZRSsS7vEpsQXxciw+F8KeIfO+49usazB2yh8Slp5wgaa6rxS+C9PnXhPjzbiPUrm0Pk7mdAaw4WbJWvDvBZm/JEloGNABKZrzxjzCjeSpGaehGln3z2JtGNxWJnotXObx6bI84XYjyTYDHPTc8u/ouN3PidEZHSWqPfyysFDcQysSjM4wTNX7XJ/5vsgcE+Xn8bXyxqv2XKIPmpI7zn92BKj8NwTn2iQYDq0YtEIEglwQgBFG9Eeusl94KROyD7dZaIQkygYABSyQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "cb8e81f3-75de-4ee1-8a45-bb2a09ab984e",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/ca.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "246f22dd-6ee0-4eca-8f66-dfa3249d7dca",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/ca.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1Ly2FHnUjSrc0ClF2sUXu/vgPxWm8PUVs87Y2+09ZUcLdbklVwWSDjWbiH79DOmLPqrC+NT/k0LqZu4pQY3DaEMd2Vra/WfN0zyWZwXGmAiSMi/MX7zjwL9RMqflCzQl2giqMvqInuI8ieX3e+kUyu+QnM/6PGHXJ9sLkL4lFDQpLyyRUBjVwdfMpu5Vio2mGnERJPnY7QbHDfzZSaItmzhHs2wav7/QynpttmRIoE94e4u8Fi7M9YKZyP6FEBwigdA4LAwjbCla0EQfRPo1T4i0EtLIw48yyPbtOcvTXgaDgSlAy8sAxmxxGRhsEULsZNdqRD9Fr7PE0HzOClyxWQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "ab8984ec-a494-4d83-818e-419a99aa37d3",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/healthcheck-client.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "ee99fefe-eb9f-4c32-a109-438401dd7305",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/healthcheck-client.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2xzCYQ4uJoGCDp5CmGo3FKEUsMP2aERAOrpL96omyEtb5Dxrm9/hi7MpRWdvVZurfzgdB2osmI+g2aEo84ZjTuRyryUB+81UqscUoIyYIHvb1/p6qN5NJ8Mt+9TZYgyaemcSP/yQQJ5KmOVXJQtOj+sHBhpEIoixSgIM9JiyRKStM+VaI4XooP36nV6MVjP2Xm6e8cYAMIx5jr1JeUtkHljT6Y4pz2b9JJhap+KVBwzFvTYpChybLYfHg6vEFY3vzWxjaINQxihAuDLZAINPFG+LcYdNApcdktlmfpi1Cigsb5clXosoTLzEcXtRFuUsYiTOY6h1PwRtvvxU+qEwEwIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "c451dc9b-275b-4fa0-9c91-9d348fdc85ed",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/peer.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "265612b5-4682-48d1-874d-693e95412320",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/peer.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqT3yLPo9L6InxROkcUw30LdN7yYb2ugMCVme+e+0/kisbjGQt0+WmcmOZvfNYWP3qz3zTx/SJWG+NbCL8wMLRVuad8R9sCtJSHK0pSE42PiYh9bl3g9kgU9md868+D5pgp0cVnsvMVf40Nbu8smjj7O5XDXt4slMCRn8BKgScz5xJdA6XvgPzV1GR2AuAw7qOaCJyiq2IIr0sga1SEMeTU2adONRio8DVmkCPM+UEnBHNlyZXDYesdgkCyQO6VCnggo/Se+qHC+9Wf3OPqD+4NpY42KroYj3n6pgHYBQuiMkyQmQYPJhMEkMGR2zHA1xI61oDqoksrALBfLcj7DEMwIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "15bf2ed3-7624-4b08-b731-fe85d2d61cfb",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/server.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "a95048b1-f3e3-43f7-9a55-f9943bc32ec3",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/etcd/server.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqh5ha1b0DoV/AJTxbokIpNLPOBJrb7qayGLb9HgakShrd9n7x32ans11zSulpmn7WEnWscnm5XumyCgIrfKwgMJtkhy65CSL1slz/JKjlE9f85b1jDOz6VPGt97gtTs22zE4fxMzXO1pBTklwuqixhsxVe1tV8GCQFRJcS6t3KK6fRbEWsDfm1SwmlPk7KJ9mRsVCIR/N9Hj9WjFLchohVMvQtpj2zAI6rtH8JB4TNuopqXupOLn1YwY6hstwwjnm4QQG8Awa0L8lrfeCnnLeLhxN8Ow6LKEsKRQdXlUz5FCXEMkdzO3UD7iTosvQ0y48BvTX73WXiMrnswJw4c61QIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "3c07adf3-3393-4d55-b0cc-ffe35db6d1a6",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/front-proxy-ca.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "b9aa5f6c-3c6d-4ea0-944f-d873e689f423",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/front-proxy-ca.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6698CQI9kZ09AV0O+WOQEqU/DMMg2JmuOPkUHbpt1BRIh6vuxKIYTLbzaWxdvlJ/IcsDshdTNO0eKBoQmoEciaQd9hFGn1CtxO9kr+dSXMZO/Iu47uSKeIFcjWQwqHcMJs99k2eGBhd/yXvIlSIhDyRoK003K9c/+2wn4M5spqGoRHmY5t3Luvvey+EbqpIhEVdzG0VET2+BhKHZGfOzuVJhm9DPNyRZ5Bjs/t9zMtTOUFo5XOrB6l1OZP/9LPMIGHPsOpbabUljCagZuviwmIaptlDzGg1v4o07W4XFiXjGio8CgtgvDoLpmJjlStzBXYq5324An+NmbkjhK0BuHwIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "6c9202b0-a36d-47db-87af-885c95f8998c",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/front-proxy-client.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "2d58af81-9ff3-44cc-9c3e-532650314e6f",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/front-proxy-client.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApzEMD2DmQio/8vfotPUl6Gxe4aFpi5u2PodqtrCvhNJuh8cnRXarrFm4bit0+p+/nc9/6nGzsEvlZnPK5og1PkQFa+whBUwU/+UYyj+JRYa/LwDSLiQ1gfs0UoHJ8D2o0agLzC6+wqKgSsXjvfWQRaVFhdUKniWY6Ki2th4lxcffZZzaSG0b+S2NFIjeuX3bMmfHzDqMKzABIrDVfAbG/2XNP+D+rx40a0SqsmHHE0G1IDIYByxtQC/hocDHpv+belfCHWDDSv0LCbp37+4O7YOvv0ceOznQOVy0+sMVuVf3cJQtOLgonVNAd7JPulZ0vnKAGTeRN0rZPCez0JufVQIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "189da4e1-0176-4722-a666-b7b5d883453e",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/sa.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    },
+    {
+      "bom-ref": "f86a03c4-bd22-4fe2-a77d-d40902e2254f",
+      "type": "cryptographic-asset",
+      "name": "RSA-2048",
+      "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption.",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "pki/sa.key",
+            "line": 0
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "value": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1MzhCZueoLPu8CbiyW4VGEQA0MeP9DFB9cUumfPHaaKkR0AIrbmStA869P0pDUvirS9N35Uac1z+qPE1/Y+Yj2DWDTGPiCpFVpuA40s6lni0jLl5hC+gWiRsAcIx5nzgFe82hurxSiLa/LI/lia7RTmBZaMSvrNMJmpk5T3ma7GVeEhfCHdrYisaP6tqLrgO/hKw4b5fj5R5MmsNCcCI3eACDV6KFUU9poaqjqr8VTUKnmLAQ646Xj/FB/1Uw1mIkzcKtIXn/CajL/AgYwr+9wKy+gSMEoIb1/580RIsYukQ9fbl6NDJXF8Ff2um1acu46OzTPT08b8aCsSLlhGGlwIDAQAB",
+          "size": 2048,
+          "format": "PEM"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "34c8eff2-40e3-41d0-890b-3bf474df99e6",
+      "dependsOn": [
+        "5fc8c193-9964-4d7a-8c94-4c0bb141a5b3",
+        "5209460a-8800-47fd-89af-f82bac443534"
+      ]
+    },
+    {
+      "ref": "6b4cebae-61e1-4f82-ac8c-a92c7631bec1",
+      "dependsOn": [
+        "ef6d195c-1d02-44e2-9fb4-05968592ee14",
+        "e74197f3-5762-44f1-a3fa-effbc7d66839"
+      ]
+    },
+    {
+      "ref": "683a95e8-1c88-4e67-8765-5c839e372bca",
+      "dependsOn": [
+        "6474a00e-5ff7-478f-85da-d21b2c3d0dda",
+        "c4160bdf-7100-4be3-bfcc-840089ec3c50"
+      ]
+    },
+    {
+      "ref": "eca6fd21-ab6a-4f69-bb7d-39cbef28a177",
+      "dependsOn": [
+        "bfc1b487-d2e6-40c1-8869-896985a4ccb9",
+        "8314d812-4e4f-4f57-bbc0-7cb57b026f6f"
+      ]
+    },
+    {
+      "ref": "1e08a49f-dfa1-4b61-ac2b-954ba30f0b66",
+      "dependsOn": [
+        "47195a53-2531-4e4e-adbb-6c4e93201790",
+        "7b8bb2d3-36d7-489c-af09-bacbf1036b3f"
+      ]
+    },
+    {
+      "ref": "5059628a-5dbc-4fe0-ab91-9c7e16a98a9c",
+      "dependsOn": [
+        "6627ef98-38a8-449c-a5d0-968396655d70",
+        "c89fd867-6771-40a7-8b71-ee9116f66ea5"
+      ]
+    },
+    {
+      "ref": "b37a5bb4-335a-489e-a92d-e2efc04b6690",
+      "dependsOn": [
+        "1923d639-49ea-4683-aff9-a3d831a81dbb",
+        "f0f47b67-4c2f-41a1-8c9e-b2fed4800113"
+      ]
+    },
+    {
+      "ref": "5a3b1bdc-26a0-4ec0-b482-937de8bce6f5",
+      "dependsOn": [
+        "ec529a1d-221d-44cf-9718-f4cc611b30f4",
+        "408b5388-1d74-4341-9a2c-45ff7c3d6c78"
+      ]
+    },
+    {
+      "ref": "8529e161-0b68-47ee-8ac0-429f2e66494f",
+      "dependsOn": [
+        "8c79a847-cb27-4bbd-ab98-717795f1caad",
+        "d85d9373-e1a9-4940-b18c-e583cd517a19"
+      ]
+    },
+    {
+      "ref": "d2d7922d-8c8c-4b7f-9fa1-c64a368b7c13",
+      "dependsOn": [
+        "731ebc6f-684f-4232-b23c-a19555ab32a8",
+        "76e915b4-9b68-4a63-8f35-d727f0b35adb"
+      ]
+    }
+  ]
+}

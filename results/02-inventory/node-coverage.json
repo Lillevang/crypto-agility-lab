@@ -1,0 +1,234 @@
+{
+  "collector": "node-filesystem",
+  "access_level": "node",
+  "reference": {
+    "certificates": 20,
+    "discovered": 20,
+    "missed": 0
+  },
+  "observed": {
+    "unique_certificates": 183,
+    "certificate_occurrences": 2640,
+    "public_keys": 1,
+    "private_key_locations": 19,
+    "tokens": 7
+  },
+  "certificates": [
+    {
+      "id": "C-01",
+      "name": "frontend serving",
+      "dependency": "W-01",
+      "status": "discovered",
+      "fingerprints": [
+        "6f1ab4945fd74166cd4dbae598911a41b68bc21ba0a1abde5a50be907bf8ada2"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-02",
+      "name": "backend serving",
+      "dependency": "W-02",
+      "status": "discovered",
+      "fingerprints": [
+        "e5fdbc67173732c237d768d7d5d0bbff31cd1a878cf024c43b26468f9177f6f0"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-03",
+      "name": "lab root CA",
+      "dependency": "W-03",
+      "status": "discovered",
+      "fingerprints": [
+        "b770b177659397fcbdd65b448aba8d6455dd7d6e0a4c41b91c4e3ff2a414d5b4"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-04",
+      "name": "cluster CA",
+      "dependency": "P-01",
+      "status": "discovered",
+      "fingerprints": [
+        "90acbdc59f47d513b6cddb67ed1533c5c3410364a1007dbe9aed03514bf44620"
+      ],
+      "occurrences": 13
+    },
+    {
+      "id": "C-05",
+      "name": "API server serving",
+      "dependency": "P-02",
+      "status": "discovered",
+      "fingerprints": [
+        "a2b8f7b69c06384de88cab30560acfd2246402a2a57736f6425ed6175c91f4a2"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-06",
+      "name": "etcd CA",
+      "dependency": "P-03",
+      "status": "discovered",
+      "fingerprints": [
+        "040d66a218c34ca9e1f48218f8fae4c5d524b968880e69fe75921b98ebfcc108"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-07",
+      "name": "etcd server",
+      "dependency": "P-03",
+      "status": "discovered",
+      "fingerprints": [
+        "da76ef68a38156e326a880baee165e599b06278cba9c404ae9feb2516101aff5"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-08",
+      "name": "etcd peer",
+      "dependency": "P-03",
+      "status": "discovered",
+      "fingerprints": [
+        "e28526cacf26507634e17d8acb0d6e176c303333ed0218264419f8512357694e"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-09",
+      "name": "etcd healthcheck client",
+      "dependency": "P-03",
+      "status": "discovered",
+      "fingerprints": [
+        "23128a2f30a1f66b69a2f84128eb49720305141cd6242be02ff1b5ac0cc0a99c"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-10",
+      "name": "API server etcd client",
+      "dependency": "P-03",
+      "status": "discovered",
+      "fingerprints": [
+        "6c6711b931d11e9a1f69c1a51cdfd5fc32309e1f2c5c940fba0cd35551f70dec"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-11",
+      "name": "front-proxy CA",
+      "dependency": "P-04",
+      "status": "discovered",
+      "fingerprints": [
+        "4d46daffbe6bdb15fc2b025600a8265369ecf4e63949a9840cbeea4fa70fb772"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-12",
+      "name": "front-proxy client",
+      "dependency": "P-04",
+      "status": "discovered",
+      "fingerprints": [
+        "58db663597a0868331b9c64a279c8de2d86d425511a362cb181e684c5e99a4bc"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-13",
+      "name": "API server kubelet client",
+      "dependency": "P-05",
+      "status": "discovered",
+      "fingerprints": [
+        "150d3a53de33b7879498747604b0b7d36e0638a525075a91f1c91175061b9ae5"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-14",
+      "name": "kubelet serving",
+      "dependency": "P-05",
+      "status": "discovered",
+      "fingerprints": [
+        "3e748eb19ebbcf4834b4f04f9062db5813f1d0360d90a114776b8191eafcded8"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-15",
+      "name": "kubelet serving CA",
+      "dependency": "P-05",
+      "status": "discovered",
+      "fingerprints": [
+        "6d239852f7e09466c04a18ebeb97a650bdc0c8c6486bf5117b6f09b171b8c777"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-16",
+      "name": "administrator client",
+      "dependency": "P-06",
+      "status": "discovered",
+      "fingerprints": [
+        "ec998a63ca477c60195ff10d677a3dd44a3f95e56db8061760865bf62cec2aa8"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-17",
+      "name": "super-admin client",
+      "dependency": "P-06",
+      "status": "discovered",
+      "fingerprints": [
+        "900eb0bd3daad26977f88dc1d1eb1178da7530d3452207f90e6136abe9403b98"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-18",
+      "name": "controller manager client",
+      "dependency": "P-06",
+      "status": "discovered",
+      "fingerprints": [
+        "32ead38e0c7d4d994333100559254e7e6160f535794ceb00661979b17c193e25"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-19",
+      "name": "scheduler client",
+      "dependency": "P-06",
+      "status": "discovered",
+      "fingerprints": [
+        "ee8d2a77787667a5e986b734c456fc71556bb8108db71a5bfdf6e59d01c06170"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-20",
+      "name": "kubelet client",
+      "dependency": "P-06",
+      "status": "discovered",
+      "fingerprints": [
+        "9b5e13127b8502ba2272da2a5e70757b45c78a3cca37bcb1e1be0a6e666dd8ec"
+      ],
+      "occurrences": 1
+    }
+  ],
+  "not_in_reference": 163,
+  "not_in_reference_by_directory": [
+    {
+      "directory": "/etc/ssl/certs",
+      "certificates": 150,
+      "example_subject": "CN=DigiCert TLS ECC P384 Root G5,O=DigiCert\\, Inc.,C=US"
+    },
+    {
+      "directory": "/run/containerd/io.containerd.runtime.v2.task/k8s.io/c2eccc6162cf837ad5fcc450f98f0bd7ae52001988b69c7d84755c1f00eb3f75/rootfs/etc/ssl/certs",
+      "certificates": 13,
+      "example_subject": "CN=Autoridad de Certificacion Firmaprofesional CIF A62634068,C=ES"
+    }
+  ],
+  "token_algorithms": {
+    "RS256": 7
+  }
+}

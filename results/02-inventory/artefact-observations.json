@@ -1,0 +1,9 @@
+{
+  "collector": "image-filesystem",
+  "access_level": "artefact",
+  "collected_at": "2026-12-05T14:37:41Z",
+  "certificates": null,
+  "public_keys": null,
+  "private_key_locations": null,
+  "tokens": null
+}

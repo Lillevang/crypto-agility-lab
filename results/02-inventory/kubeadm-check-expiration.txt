@@ -1,0 +1,20 @@
+[check-expiration] Reading configuration from the "kubeadm-config" ConfigMap in namespace "kube-system"...
+[check-expiration] Use 'kubeadm init phase upload-config kubeadm --config your-config-file' to re-upload it.
+
+CERTIFICATE                EXPIRES                  RESIDUAL TIME   CERTIFICATE AUTHORITY   EXTERNALLY MANAGED
+admin.conf                 Dec 03, 2027 17:08 UTC   363d            ca                      no      
+apiserver                  Dec 03, 2027 17:08 UTC   363d            ca                      no      
+apiserver-etcd-client      Dec 03, 2027 17:08 UTC   363d            etcd-ca                 no      
+apiserver-kubelet-client   Dec 03, 2027 17:08 UTC   363d            ca                      no      
+controller-manager.conf    Dec 03, 2027 17:08 UTC   363d            ca                      no      
+etcd-healthcheck-client    Dec 03, 2027 17:08 UTC   363d            etcd-ca                 no      
+etcd-peer                  Dec 03, 2027 17:08 UTC   363d            etcd-ca                 no      
+etcd-server                Dec 03, 2027 17:08 UTC   363d            etcd-ca                 no      
+front-proxy-client         Dec 03, 2027 17:08 UTC   363d            front-proxy-ca          no      
+scheduler.conf             Dec 03, 2027 17:08 UTC   363d            ca                      no      
+super-admin.conf           Dec 03, 2027 17:08 UTC   363d            ca                      no      
+
+CERTIFICATE AUTHORITY   EXPIRES                  RESIDUAL TIME   EXTERNALLY MANAGED
+ca                      Nov 30, 2036 17:08 UTC   9y              no      
+etcd-ca                 Nov 30, 2036 17:08 UTC   9y              no      
+front-proxy-ca          Nov 30, 2036 17:08 UTC   9y              no      

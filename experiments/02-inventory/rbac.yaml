@@ -1,0 +1,39 @@
+# Two permission tiers for the Kubernetes API collector, bound to two user
+# names that exist only for impersonation (kubectl --as). No credentials are
+# created. Removed again by `just inventory-api`.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: inventory-read
+rules:
+  - apiGroups: [""]
+    resources: [configmaps, pods, services, endpoints, nodes, serviceaccounts]
+    verbs: [get, list]
+  - nonResourceURLs: ["/openid/v1/jwks", "/.well-known/openid-configuration"]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: inventory-secrets
+rules:
+  - apiGroups: [""]
+    resources: [secrets]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: inventory-read
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: inventory-read}
+subjects:
+  - {apiGroup: rbac.authorization.k8s.io, kind: User, name: inventory-read}
+  - {apiGroup: rbac.authorization.k8s.io, kind: User, name: inventory-secrets}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: inventory-secrets
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: inventory-secrets}
+subjects:
+  - {apiGroup: rbac.authorization.k8s.io, kind: User, name: inventory-secrets}

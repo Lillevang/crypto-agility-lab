@@ -8,6 +8,11 @@
 #            configuration) | inferred (reasoned from documentation or defaults)
 # rsa:       yes if the dependency would have to change were RSA disallowed
 # owner:     the role that could change it; "GAP" marks nobody clearly responsible
+# origin:    what created it
+# consumers: who relies on it
+# criticality: what a forged, lost or broken one allows
+# migration_readiness: whether a replacement has been tried
+# The last four were added by hand on 2026-12-05 for experiment 02.
 dependencies:
   # --- Workloads -----------------------------------------------------------
   - id: W-01
@@ -19,6 +24,10 @@ dependencies:
     rsa: yes
     owner: application team (frontend)
     lifetime: 90 days, no automated renewal
+    origin: "`just pki` (openssl, pki/generate.sh)"
+    consumers: "external clients; known: probe, curl and openssl on the host. No list exists."
+    criticality: "a forged certificate impersonates the frontend to external clients"
+    migration_readiness: "not tried"
     replacement: >-
       Issue a certificate with a new key type, update Secret frontend-tls,
       restart the pod (the process reads the files once at startup).
@@ -31,6 +40,10 @@ dependencies:
     rsa: yes
     owner: application team (backend)
     lifetime: 90 days, no automated renewal
+    origin: "`just pki` (openssl, pki/generate.sh)"
+    consumers: "frontend only"
+    criticality: "a forged certificate impersonates the backend to the frontend"
+    migration_readiness: "not tried"
     replacement: Same as W-01, using Secret backend-tls.
   - id: W-03
     component: lab root CA
@@ -41,6 +54,10 @@ dependencies:
     rsa: yes
     owner: GAP - whoever ran `just pki`; the private key is an unencrypted file on that machine
     lifetime: 10 years
+    origin: "`just pki` (openssl, pki/generate.sh)"
+    consumers: "frontend (ConfigMap lab-ca) and host tools given the file path"
+    criticality: "the private key can sign a certificate for either service that every consumer accepts"
+    migration_readiness: "not tried"
     replacement: >-
       Create a new root, distribute it to every relying party (W-04) before
       any leaf is reissued, then withdraw the old root. No procedure exists.
@@ -52,6 +69,10 @@ dependencies:
     evidence: declared
     rsa: yes
     owner: GAP - each consumer holds its own copy; there is no list of consumers
+    origin: "`just deploy` creates the ConfigMap; host tools are pointed at the file by hand"
+    consumers: "frontend pod, probe, curl, openssl. No list exists."
+    criticality: "a replaced copy makes that consumer trust another root; a stale copy breaks it when the root changes"
+    migration_readiness: "not tried"
     replacement: Update every copy; the frontend must be restarted to pick up a change.
   - id: W-05
     component: TLS handshake signature, both hops
@@ -61,6 +82,10 @@ dependencies:
     evidence: observed on the external hop with openssl; inferred for the internal hop (Go does not expose it)
     rsa: yes
     owner: follows the certificate key type (W-01, W-02)
+    origin: "Go crypto/tls, chosen from the certificate key type"
+    consumers: "every TLS client of either service"
+    criticality: "follows W-01 and W-02"
+    migration_readiness: "not tried; an ECDSA-only client was observed to fail against the RSA certificate"
     replacement: Changes automatically with the certificate key type.
   - id: W-06
     component: TLS key exchange, both hops
@@ -73,6 +98,10 @@ dependencies:
     evidence: observed
     rsa: no
     owner: GAP - nobody chose this; it is the Go standard library default
+    origin: "Go standard library default"
+    consumers: "every TLS client of either service"
+    criticality: "a broken key exchange exposes recorded traffic"
+    migration_readiness: "already hybrid post-quantum without anyone choosing it; no change tried"
     replacement: Go crypto/tls CurvePreferences, or a Go upgrade changing the default.
   - id: W-07
     component: TLS record protection, both hops
@@ -84,6 +113,10 @@ dependencies:
     evidence: observed
     rsa: no
     owner: GAP - Go standard library default, not configured
+    origin: "Go standard library default"
+    consumers: "every TLS client of either service"
+    criticality: "confidentiality and integrity of all traffic on both hops"
+    migration_readiness: "not tried"
     replacement: Go crypto/tls MinVersion and CipherSuites.
     note: The TLS 1.2 suite authenticates with RSA only because of the certificate (W-01).
   - id: W-08
@@ -94,6 +127,10 @@ dependencies:
     evidence: declared
     rsa: no
     owner: application teams, via the pinned build image in apps/Containerfile
+    origin: "pinned build image in apps/Containerfile"
+    consumers: "both services"
+    criticality: "a flaw or a changed default affects every handshake"
+    migration_readiness: "not tried"
     replacement: Rebuild with a different Go version; defaults may change with it.
   - id: W-09
     component: kubelet readiness probes
@@ -103,6 +140,10 @@ dependencies:
     evidence: declared (Kubernetes documents that HTTPS probes skip verification); handshake not captured
     rsa: no
     owner: platform team
+    origin: "kubelet behaviour, requested by the probe definition in the manifests"
+    consumers: "kubelet"
+    criticality: "low: the probe authenticates nothing"
+    migration_readiness: "not applicable"
     replacement: None needed for an algorithm change; listed because it is TLS that authenticates nothing.
 
   # --- Platform (kind / kubeadm defaults) -------------------------------------
@@ -115,6 +156,10 @@ dependencies:
     rsa: yes
     owner: platform team (kubeadm default, not chosen)
     lifetime: 10 years
+    origin: "kubeadm init, run by kind"
+    consumers: "every control plane component, the kubelet, every kubeconfig and every pod with a ServiceAccount token"
+    criticality: "the private key can issue any client identity, including cluster administrator"
+    migration_readiness: "not tried"
     replacement: >-
       Not tested. Inferred: kubeadm's ClusterConfiguration has an
       encryptionAlgorithm setting applied when certificates are generated, so
@@ -128,6 +173,10 @@ dependencies:
     rsa: yes
     owner: platform team
     lifetime: 1 year
+    origin: "kubeadm init, run by kind"
+    consumers: "kubectl, kubelet, controller manager, scheduler and pods that call the API"
+    criticality: "a forged certificate impersonates the API server"
+    migration_readiness: "not tried"
     replacement: See P-01.
   - id: P-03
     component: etcd CA and etcd server, peer and client certificates
@@ -137,6 +186,10 @@ dependencies:
     evidence: observed (key sizes); signature algorithm and negotiated TLS not inspected
     rsa: yes
     owner: platform team
+    origin: "kubeadm init, run by kind"
+    consumers: "API server and etcd"
+    criticality: "access to etcd is access to all cluster state, including the unencrypted Secrets (P-08)"
+    migration_readiness: "not tried"
     replacement: See P-01.
   - id: P-04
     component: front-proxy CA and client certificate
@@ -146,6 +199,10 @@ dependencies:
     evidence: observed (key sizes)
     rsa: yes
     owner: platform team
+    origin: "kubeadm init, run by kind"
+    consumers: "API server; aggregated API servers (none installed)"
+    criticality: "a forged client certificate can assert any user to an aggregated API server"
+    migration_readiness: "not tried"
     replacement: See P-01.
   - id: P-05
     component: kubelet serving certificate, its self-signed CA, and the API-server-to-kubelet client certificate
@@ -158,6 +215,10 @@ dependencies:
     rsa: yes
     owner: platform team
     lifetime: 1 year
+    origin: "kubelet (serving certificate and its CA); kubeadm (client certificate)"
+    consumers: "API server and kubelet. Whether the API server verifies the serving certificate was not checked."
+    criticality: "the client certificate reaches the kubelet API: logs and exec for pods on the node"
+    migration_readiness: "not tried"
     replacement: See P-01 for the client certificate. Not tested for the kubelet-generated pair.
   - id: P-06
     component: client certificates embedded in kubeconfig files
@@ -171,6 +232,10 @@ dependencies:
     rsa: yes
     owner: platform team issues them; every holder of an administrator kubeconfig copy must replace it
     lifetime: 1 year
+    origin: "kubeadm init, run by kind"
+    consumers: "administrator, controller manager, scheduler, kubelet; one copy on the host"
+    criticality: "the administrator and super-admin certificates grant full control of the cluster"
+    migration_readiness: "not tried"
     replacement: Reissue (see P-01) and redistribute the administrator kubeconfig to each operator.
     note: The first pass on 2026-11-30 recorded only the administrator certificate.
   - id: P-07
@@ -181,6 +246,10 @@ dependencies:
     evidence: observed
     rsa: yes
     owner: platform team
+    origin: "kubeadm init, run by kind (sa.key)"
+    consumers: "API server verifies the tokens; no external party relies on the JWKS in the lab"
+    criticality: "the private key can forge a token for any ServiceAccount"
+    migration_readiness: "not tried"
     replacement: >-
       Not tested. Inferred: the API server accepts ECDSA signing keys, and
       rotation needs old and new public keys to overlap while tokens expire.
@@ -193,6 +262,10 @@ dependencies:
     evidence: observed (flag absent from the kube-apiserver manifest)
     rsa: no
     owner: platform team
+    origin: "kubeadm default: no encryption provider configured"
+    consumers: "not applicable"
+    criticality: "anyone who can read etcd data reads the private keys of W-01 and W-02"
+    migration_readiness: "not applicable"
     replacement: Not applicable. Recorded as an absence of cryptography protecting key material.
 
   # --- Supply chain ----------------------------------------------------------
@@ -204,6 +277,10 @@ dependencies:
     evidence: declared (Justfile, apps/Containerfile)
     rsa: no
     owner: repository maintainer
+    origin: "repository maintainer, in the Justfile and apps/Containerfile"
+    consumers: "podman and the tools recipe"
+    criticality: "a substituted image or binary runs with full access to the lab"
+    migration_readiness: "not tried"
     replacement: Depends on registry and tooling support for other digest algorithms.
   - id: S-02
     component: registry and download transport
@@ -213,9 +290,121 @@ dependencies:
     evidence: inferred
     rsa: unknown
     owner: external (public WebPKI)
+    origin: "external"
+    consumers: "podman and curl on the host"
+    criticality: "unknown"
+    migration_readiness: "unknown"
     replacement: Outside the lab's control.
 
+# The 20 certificates behind the entries above, as data (added 2026-12-05).
+# Fingerprints change on every `just up`, so the stable identifier is the id
+# and the match rule: regular expressions on the subject and issuer common
+# names, plus whether it is a CA where the names alone are ambiguous. The two etcd certificates share both names and are told apart by
+# file name or by the port they are served on.
+certificates:
+  - id: C-01
+    name: frontend serving
+    dependency: W-01
+    created_by: "`just pki`"
+    match: {subject_cn: '^frontend$', issuer_cn: '^Lab Root CA'}
+  - id: C-02
+    name: backend serving
+    dependency: W-02
+    created_by: "`just pki`"
+    match: {subject_cn: '^backend$', issuer_cn: '^Lab Root CA'}
+  - id: C-03
+    name: lab root CA
+    dependency: W-03
+    created_by: "`just pki`"
+    match: {subject_cn: '^Lab Root CA', issuer_cn: '^Lab Root CA'}
+  - id: C-04
+    name: cluster CA
+    dependency: P-01
+    created_by: "kubeadm"
+    match: {subject_cn: '^kubernetes$', issuer_cn: '^kubernetes$'}
+  - id: C-05
+    name: API server serving
+    dependency: P-02
+    created_by: "kubeadm"
+    match: {subject_cn: '^kube-apiserver$', issuer_cn: '^kubernetes$'}
+  - id: C-06
+    name: etcd CA
+    dependency: P-03
+    created_by: "kubeadm"
+    match: {subject_cn: '^etcd-ca$', issuer_cn: '^etcd-ca$'}
+  - id: C-07
+    name: etcd server
+    dependency: P-03
+    created_by: "kubeadm"
+    match: {subject_cn: '', issuer_cn: '^etcd-ca$', location: 'etcd/server\.crt$|:2379$'}
+  - id: C-08
+    name: etcd peer
+    dependency: P-03
+    created_by: "kubeadm"
+    match: {subject_cn: '', issuer_cn: '^etcd-ca$', location: 'etcd/peer\.crt$|:2380$'}
+  - id: C-09
+    name: etcd healthcheck client
+    dependency: P-03
+    created_by: "kubeadm"
+    match: {subject_cn: '^kube-etcd-healthcheck-client$', issuer_cn: '^etcd-ca$'}
+  - id: C-10
+    name: API server etcd client
+    dependency: P-03
+    created_by: "kubeadm"
+    match: {subject_cn: '^kube-apiserver-etcd-client$', issuer_cn: '^etcd-ca$'}
+  - id: C-11
+    name: front-proxy CA
+    dependency: P-04
+    created_by: "kubeadm"
+    match: {subject_cn: '^front-proxy-ca$', issuer_cn: '^front-proxy-ca$'}
+  - id: C-12
+    name: front-proxy client
+    dependency: P-04
+    created_by: "kubeadm"
+    match: {subject_cn: '^front-proxy-client$', issuer_cn: '^front-proxy-ca$'}
+  - id: C-13
+    name: API server kubelet client
+    dependency: P-05
+    created_by: "kubeadm"
+    match: {subject_cn: '^kube-apiserver-kubelet-client$', issuer_cn: '^kubernetes$'}
+  - id: C-14
+    name: kubelet serving
+    dependency: P-05
+    created_by: "kubelet"
+    match: {subject_cn: '^[^@]+@[0-9]+$', issuer_cn: '-ca@[0-9]+$', ca: false, not_subject_cn: '^localhost'}
+  - id: C-15
+    name: kubelet serving CA
+    dependency: P-05
+    created_by: "kubelet"
+    match: {subject_cn: '-ca@[0-9]+$', issuer_cn: '-ca@[0-9]+$', not_subject_cn: '^localhost'}
+  - id: C-16
+    name: administrator client
+    dependency: P-06
+    created_by: "kubeadm"
+    match: {subject_cn: '^kubernetes-admin$', issuer_cn: '^kubernetes$'}
+  - id: C-17
+    name: super-admin client
+    dependency: P-06
+    created_by: "kubeadm"
+    match: {subject_cn: '^kubernetes-super-admin$', issuer_cn: '^kubernetes$'}
+  - id: C-18
+    name: controller manager client
+    dependency: P-06
+    created_by: "kubeadm"
+    match: {subject_cn: '^system:kube-controller-manager$', issuer_cn: '^kubernetes$'}
+  - id: C-19
+    name: scheduler client
+    dependency: P-06
+    created_by: "kubeadm"
+    match: {subject_cn: '^system:kube-scheduler$', issuer_cn: '^kubernetes$'}
+  - id: C-20
+    name: kubelet client
+    dependency: P-06
+    created_by: "kubeadm"
+    match: {subject_cn: '^system:node:', issuer_cn: '^kubernetes$'}
+
 blind_spots:
+  - "Found by experiment 02 on 2026-12-05 and not in the list above: the controller manager and the scheduler each serve a self-signed certificate with a one-off CA (4 certificates, RSA-2048), held in memory and reachable only on the node's loopback. The node and its container images also carry 163 public web CA roots."
   - The handshake signature on the frontend-to-backend hop is inferred, not observed.
   - Certificate rotation (kubelet client and serving certificates) and the bootstrap tokens were not inspected.
   - The contents of the kind node image (containerd, CNI, CoreDNS and their TLS settings) were not inspected.

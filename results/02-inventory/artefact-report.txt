@@ -1,0 +1,60 @@
+# files in the image
+./frontend
+./backend
+
+# go version -m
+frontend: go1.26.2
+	path	crypto-agility-lab/apps/frontend
+	mod	crypto-agility-lab	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+backend: go1.26.2
+	path	crypto-agility-lab/apps/backend
+	mod	crypto-agility-lab	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+
+# crypto packages linked into the services (go list -deps)
+crypto/fips140
+crypto/subtle
+crypto/cipher
+crypto/rand
+crypto/aes
+crypto/des
+crypto/ecdh
+crypto/elliptic
+crypto/sha3
+crypto/sha512
+crypto/ecdsa
+crypto/ed25519
+crypto/hkdf
+crypto/hmac
+crypto/mlkem
+crypto/sha256
+crypto/hpke
+crypto/md5
+crypto/rc4
+crypto/rsa
+crypto/sha1
+crypto/dsa
+crypto/x509/pkix
+crypto/x509
+crypto/tls
+
+# lines in the source that touch crypto/tls or crypto/x509
+apps/backend/main.go:23:	certFile := env("TLS_CERT_FILE", "/tls/tls.crt")
+apps/backend/main.go:24:	keyFile := env("TLS_KEY_FILE", "/tls/tls.key")
+apps/frontend/main.go:42:	pool := x509.NewCertPool()
+apps/frontend/main.go:49:			TLSClientConfig: &tls.Config{RootCAs: pool},
+apps/frontend/main.go:74:	certFile := env("TLS_CERT_FILE", "/tls/tls.crt")
+apps/frontend/main.go:75:	keyFile := env("TLS_KEY_FILE", "/tls/tls.key")

@@ -54,13 +54,14 @@ func describeCert(c *x509.Certificate) Cert {
 	return Cert{
 		Subject:            c.Subject.String(),
 		Issuer:             c.Issuer.String(),
-		PublicKey:          describeKey(c.PublicKey),
+		PublicKey:          DescribeKey(c.PublicKey),
 		SignatureAlgorithm: c.SignatureAlgorithm.String(),
 		NotAfter:           c.NotAfter.UTC(),
 	}
 }
 
-func describeKey(pub any) string {
+// DescribeKey names a public key by algorithm and size, e.g. RSA-2048.
+func DescribeKey(pub any) string {
 	switch k := pub.(type) {
 	case *rsa.PublicKey:
 		return fmt.Sprintf("RSA-%d", k.N.BitLen())

@@ -1,0 +1,182 @@
+{
+  "collector": "tls-scan-pod",
+  "access_level": "network",
+  "reference": {
+    "certificates": 20,
+    "discovered": 7,
+    "missed": 13
+  },
+  "observed": {
+    "unique_certificates": 7,
+    "certificate_occurrences": 11,
+    "public_keys": 0,
+    "private_key_locations": 0,
+    "tokens": 0
+  },
+  "certificates": [
+    {
+      "id": "C-01",
+      "name": "frontend serving",
+      "dependency": "W-01",
+      "status": "discovered",
+      "fingerprints": [
+        "6f1ab4945fd74166cd4dbae598911a41b68bc21ba0a1abde5a50be907bf8ada2"
+      ],
+      "occurrences": 3
+    },
+    {
+      "id": "C-02",
+      "name": "backend serving",
+      "dependency": "W-02",
+      "status": "discovered",
+      "fingerprints": [
+        "e5fdbc67173732c237d768d7d5d0bbff31cd1a878cf024c43b26468f9177f6f0"
+      ],
+      "occurrences": 2
+    },
+    {
+      "id": "C-03",
+      "name": "lab root CA",
+      "dependency": "W-03",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-04",
+      "name": "cluster CA",
+      "dependency": "P-01",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-05",
+      "name": "API server serving",
+      "dependency": "P-02",
+      "status": "discovered",
+      "fingerprints": [
+        "a2b8f7b69c06384de88cab30560acfd2246402a2a57736f6425ed6175c91f4a2"
+      ],
+      "occurrences": 2
+    },
+    {
+      "id": "C-06",
+      "name": "etcd CA",
+      "dependency": "P-03",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-07",
+      "name": "etcd server",
+      "dependency": "P-03",
+      "status": "discovered",
+      "fingerprints": [
+        "da76ef68a38156e326a880baee165e599b06278cba9c404ae9feb2516101aff5"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-08",
+      "name": "etcd peer",
+      "dependency": "P-03",
+      "status": "discovered",
+      "fingerprints": [
+        "e28526cacf26507634e17d8acb0d6e176c303333ed0218264419f8512357694e"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-09",
+      "name": "etcd healthcheck client",
+      "dependency": "P-03",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-10",
+      "name": "API server etcd client",
+      "dependency": "P-03",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-11",
+      "name": "front-proxy CA",
+      "dependency": "P-04",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-12",
+      "name": "front-proxy client",
+      "dependency": "P-04",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-13",
+      "name": "API server kubelet client",
+      "dependency": "P-05",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-14",
+      "name": "kubelet serving",
+      "dependency": "P-05",
+      "status": "discovered",
+      "fingerprints": [
+        "3e748eb19ebbcf4834b4f04f9062db5813f1d0360d90a114776b8191eafcded8"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-15",
+      "name": "kubelet serving CA",
+      "dependency": "P-05",
+      "status": "discovered",
+      "fingerprints": [
+        "6d239852f7e09466c04a18ebeb97a650bdc0c8c6486bf5117b6f09b171b8c777"
+      ],
+      "occurrences": 1
+    },
+    {
+      "id": "C-16",
+      "name": "administrator client",
+      "dependency": "P-06",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-17",
+      "name": "super-admin client",
+      "dependency": "P-06",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-18",
+      "name": "controller manager client",
+      "dependency": "P-06",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-19",
+      "name": "scheduler client",
+      "dependency": "P-06",
+      "status": "missed",
+      "occurrences": 0
+    },
+    {
+      "id": "C-20",
+      "name": "kubelet client",
+      "dependency": "P-06",
+      "status": "missed",
+      "occurrences": 0
+    }
+  ],
+  "not_in_reference": 0,
+  "not_in_reference_by_directory": null,
+  "token_algorithms": {}
+}
